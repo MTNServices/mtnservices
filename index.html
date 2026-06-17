@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTN Services | Digital Innovation, Design & Data — Nairobi</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#F59E0B;--gold-light:#FCD34D;--gold-dark:#B45309;--gold-pale:#FFFBEB;
+  --blue:#1565C0;--blue-bright:#2196F3;--blue-mid:#1976D2;
+  --green:#2E7D32;--green-bright:#43A047;
+  --red:#C62828;--red-bright:#E53935;
+  --dark:#0D0D0D;--dark2:#111827;--text:#1C1C1C;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;color:var(--text);background:#fff;overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;width:100%;z-index:999;padding:.9rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(13,13,13,0.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,158,11,0.18);}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.logo-mark{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:17px;color:#fff;}
+.logo-text{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:19px;color:#fff;letter-spacing:1px;}
+.logo-text span{color:var(--gold);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:13.5px;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-manage-btn{background:transparent;color:rgba(255,255,255,.65);border:1px solid rgba(245,158,11,.35);padding:.45rem 1rem;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;letter-spacing:.3px;transition:all .2s;font-family:'Inter',sans-serif;}
+.nav-manage-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(245,158,11,.07);}
+.nav-manage-btn.admin-active{background:rgba(245,158,11,.12);border-color:var(--gold);color:var(--gold);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;border:none;padding:.5rem 1.25rem;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;letter-spacing:.4px;transition:opacity .2s;}
+.nav-cta:hover{opacity:.85;}
+
+/* ── TICKER ── */
+.ticker{position:fixed;top:56px;left:0;width:100%;z-index:997;background:rgba(10,8,0,0.96);border-top:1px solid rgba(245,158,11,0.15);border-bottom:1px solid rgba(245,158,11,0.15);padding:.5rem 0;overflow:hidden;white-space:nowrap;}
+.ticker-inner{display:inline-flex;animation:scroll 22s linear infinite;gap:3rem;}
+.ticker-inner span{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.5px;}
+.ticker-inner strong{color:var(--gold);}
+@keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── EVENTS TICKER ── */
+.events-ticker{position:fixed;left:0;width:100%;z-index:996;background:rgba(5,18,5,0.98);border-bottom:1px solid rgba(67,160,71,0.25);padding:.45rem 0;overflow:hidden;white-space:nowrap;display:none;top:92px;}
+.events-ticker-label{display:inline-flex;align-items:center;gap:6px;background:rgba(67,160,71,0.18);border-right:1px solid rgba(67,160,71,0.25);padding:.1rem 1rem .1rem .9rem;font-size:10.5px;font-weight:700;color:#43A047;letter-spacing:1.2px;text-transform:uppercase;flex-shrink:0;white-space:nowrap;}
+.events-ticker-track{display:inline-flex;animation:evscroll 35s linear infinite;gap:2.5rem;}
+.events-ticker-track:hover{animation-play-state:paused;}
+.ev-tick-item{display:inline-flex;align-items:center;gap:10px;cursor:pointer;transition:opacity .2s;}
+.ev-tick-item:hover{opacity:.8;}
+.ev-tick-dot{width:5px;height:5px;border-radius:50%;background:#43A047;flex-shrink:0;animation:evdotpulse 2s infinite;}
+@keyframes evdotpulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.ev-tick-title{font-size:12px;font-weight:600;color:#fff;letter-spacing:.3px;}
+.ev-tick-sep{font-size:10px;color:rgba(255,255,255,.2);}
+.ev-tick-date{font-size:11px;color:rgba(255,255,255,.45);}
+.ev-tick-price{font-size:11.5px;font-weight:700;color:#43A047;background:rgba(67,160,71,0.12);border:1px solid rgba(67,160,71,0.25);border-radius:4px;padding:1px 7px;}
+.ev-tick-divider{font-size:14px;color:rgba(255,255,255,.1);margin:0 .5rem;}
+@keyframes evscroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── EVENTS SECTION ── */
+.events-section{background:linear-gradient(160deg,#030b03,#060e00,#020602);}
+.events-header{text-align:center;margin-bottom:2.5rem;}
+.events-header .section-title{color:#fff;}
+.events-header .section-sub{color:rgba(255,255,255,.5);margin:0 auto;}
+.events-grid-pub{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;}
+.ev-pub-card{background:rgba(67,160,71,0.05);border:1px solid rgba(67,160,71,0.18);border-radius:14px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;}
+.ev-pub-card:hover{transform:translateY(-4px);border-color:rgba(67,160,71,0.45);box-shadow:0 16px 40px rgba(67,160,71,0.12);}
+.ev-pub-card.expired-card{opacity:.55;}
+.ev-pub-card.expired-card:hover{transform:none;box-shadow:none;}
+.ev-pub-poster{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#111;}
+.ev-pub-poster-ph{width:100%;aspect-ratio:16/9;background:rgba(67,160,71,0.06);display:flex;align-items:center;justify-content:center;}
+.ev-pub-body{padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:8px;}
+.ev-pub-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.ev-pub-badge{font-size:10.5px;font-weight:600;padding:2px 9px;border-radius:99px;flex-shrink:0;}
+.pbd-workshop{background:rgba(67,160,71,.15);color:#43A047;}
+.pbd-webinar{background:rgba(33,150,243,.15);color:#2196F3;}
+.pbd-networking{background:rgba(245,158,11,.15);color:var(--gold);}
+.pbd-other{background:rgba(255,255,255,.07);color:rgba(255,255,255,.5);}
+.ev-pub-title{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;line-height:1.3;}
+.ev-pub-meta{display:flex;flex-direction:column;gap:4px;}
+.ev-pub-meta-row{display:flex;align-items:center;gap:7px;font-size:12px;color:rgba(255,255,255,.45);}
+.ev-pub-desc{font-size:.825rem;color:rgba(255,255,255,.45);line-height:1.55;}
+.ev-pub-footer{padding:.875rem 1.25rem;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.ev-pub-status-open{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:#43A047;background:rgba(67,160,71,.1);border:1px solid rgba(67,160,71,.2);padding:3px 10px;border-radius:99px;}
+.ev-pub-status-exp{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:rgba(255,255,255,.3);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:3px 10px;border-radius:99px;}
+.ev-status-dot-g{width:5px;height:5px;border-radius:50%;background:#43A047;animation:evdotpulse 2s infinite;}
+.ev-status-dot-x{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.3);}
+.ev-pub-price{font-size:12px;font-weight:700;color:var(--gold);}
+.ev-countdown{display:flex;gap:5px;margin-top:6px;}
+.cd-unit{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);border-radius:5px;padding:3px 6px;text-align:center;min-width:36px;animation:cdTick 0.1s ease-in-out;}
+.cd-num{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:var(--gold);line-height:1;display:block;}
+.cd-lbl{font-size:8px;color:rgba(255,255,255,.3);letter-spacing:.5px;text-transform:uppercase;display:block;margin-top:1px;}
+.cd-sep{color:rgba(245,158,11,.4);font-size:13px;font-weight:700;align-self:center;padding-bottom:8px;}
+@keyframes cdTick{0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}}
+.cd-expired-label{font-size:11px;color:rgba(255,255,255,.25);font-style:italic;}
+.cd-today{font-size:11px;font-weight:600;color:#43A047;animation:cdpulse 1s infinite;}
+@keyframes cdpulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.ev-pub-actions{display:flex;gap:6px;align-items:center;}
+.btn-ev-register{font-size:12px;padding:5px 14px;background:linear-gradient(135deg,var(--green),var(--green-bright));color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;transition:opacity .2s;}
+.btn-ev-register:hover{opacity:.85;}
+.btn-ev-share{width:30px;height:30px;border-radius:6px;border:1px solid rgba(67,160,71,.25);background:transparent;color:#43A047;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s;flex-shrink:0;}
+.btn-ev-share:hover{background:rgba(67,160,71,.1);border-color:rgba(67,160,71,.5);}
+.ev-empty-pub{grid-column:1/-1;text-align:center;padding:3rem 1rem;color:rgba(255,255,255,.3);font-size:.9rem;}
+
+/* ── SHARE POPUP ── */
+.share-popup{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s;}
+.share-popup.open{opacity:1;pointer-events:all;}
+.share-box{background:#0f0f0f;border:1px solid rgba(245,158,11,.2);border-radius:16px;padding:1.75rem;max-width:380px;width:100%;transform:translateY(12px);transition:transform .2s;}
+.share-popup.open .share-box{transform:translateY(0);}
+.share-box h3{font-family:'Rajdhani',sans-serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:.3rem;}
+.share-box p{font-size:.8rem;color:rgba(255,255,255,.4);margin-bottom:1.25rem;line-height:1.5;}
+.share-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem;}
+.share-opt{display:flex;align-items:center;gap:8px;padding:.7rem .9rem;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);cursor:pointer;font-size:13px;color:rgba(255,255,255,.75);transition:all .2s;font-family:'Inter',sans-serif;}
+.share-opt:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18);}
+.share-opt i{font-size:16px;}
+.share-link-row{display:flex;gap:6px;}
+.share-link-input{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:.55rem .8rem;font-size:12px;color:rgba(255,255,255,.6);font-family:'Inter',sans-serif;outline:none;}
+.btn-copy-link{background:var(--gold);color:#fff;border:none;border-radius:6px;padding:.55rem 1rem;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;transition:opacity .2s;}
+.btn-copy-link:hover{opacity:.85;}
+.share-close{display:block;width:100%;margin-top:.75rem;background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:.55rem;font-size:13px;color:rgba(255,255,255,.4);cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;}
+.share-close:hover{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.7);}
+
+/* ── REGISTRATION MODAL ── */
+.reg-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1500;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s;}
+.reg-modal-overlay.open{opacity:1;pointer-events:all;}
+.reg-modal{background:#fff;border-radius:16px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;transform:translateY(14px);transition:transform .2s;}
+.reg-modal-overlay.open .reg-modal{transform:translateY(0);}
+.reg-modal-head{padding:1rem 1.5rem;border-bottom:1px solid #e8e1d0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:sticky;top:0;background:#fff;z-index:1;}
+.reg-modal-head h3{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;}
+/* Step indicator */
+.reg-steps-indicator{display:flex;align-items:center;gap:6px;margin-top:4px;}
+.rsi-step{font-size:11px;color:#aaa;font-weight:500;transition:color .2s;}
+.rsi-step.active{color:var(--green);font-weight:700;}
+.rsi-step.done{color:#555;}
+.rsi-arrow{font-size:13px;color:#ddd;}
+/* Payment UI */
+.pay-header{text-align:center;padding:.5rem 0 1.25rem;border-bottom:1px solid #e8e1d0;margin-bottom:1.25rem;}
+.pay-icon{width:52px;height:52px;background:#f0fdf4;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto .75rem;font-size:22px;color:var(--green);}
+.pay-header h4{font-family:'Rajdhani',sans-serif;font-size:1.15rem;font-weight:700;color:#111;margin-bottom:.25rem;}
+.pay-header p{font-size:.825rem;color:#666;line-height:1.55;}
+.pay-details-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem;}
+.pay-detail-box{background:#f9f6ef;border:1px solid #e8e1d0;border-radius:8px;padding:.85rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;}
+.pay-detail-label{font-size:10.5px;color:#999;letter-spacing:.4px;text-transform:uppercase;margin-bottom:3px;}
+.pay-detail-value{font-family:'Rajdhani',sans-serif;font-size:1.35rem;font-weight:700;color:#111;letter-spacing:.5px;}
+.pay-copy-btn{background:none;border:none;cursor:pointer;color:#aaa;font-size:13px;padding:2px;transition:color .15s;flex-shrink:0;}
+.pay-copy-btn:hover{color:var(--green);}
+.pay-steps-list{background:#f9f6ef;border-radius:10px;padding:.875rem 1rem;display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem;}
+.pay-step-item{display:flex;align-items:center;gap:10px;font-size:.825rem;color:#444;line-height:1.4;}
+.pay-step-num{width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;}
+.rm-back-btn{display:block;width:100%;margin-top:8px;background:transparent;border:1px solid #e8e1d0;border-radius:8px;padding:.6rem;font-size:.875rem;color:#888;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;text-align:center;}
+.rm-back-btn:hover{border-color:#ccc;color:#555;}
+/* Ticket */
+.ticket-wrap{background:#fff;border:1.5px solid #e8e1d0;border-radius:14px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);}
+.ticket-top-band{height:5px;background:linear-gradient(90deg,var(--gold),var(--gold-dark),var(--green));}
+.ticket-header{display:flex;align-items:center;gap:10px;padding:1rem 1.25rem .6rem;}
+.ticket-logo-mark{width:34px;height:34px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;flex-shrink:0;}
+.ticket-brand{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.95rem;color:#111;}
+.ticket-event-type{font-size:10.5px;color:#999;letter-spacing:.5px;text-transform:uppercase;}
+.ticket-event-name{font-family:'Rajdhani',sans-serif;font-size:1.15rem;font-weight:700;color:#111;padding:.2rem 1.25rem .75rem;line-height:1.3;}
+.ticket-meta-row{display:flex;gap:1rem;padding:0 1.25rem .75rem;flex-wrap:wrap;}
+.ticket-meta-item{font-size:11.5px;color:#666;}
+.ticket-divider{display:flex;align-items:center;gap:8px;margin:0 1.25rem;border-top:1.5px dashed #e8e1d0;padding-top:.6rem;margin-bottom:.6rem;}
+.ticket-divider span{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#bbb;text-transform:uppercase;white-space:nowrap;}
+.ticket-attendee-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:0 1.25rem .75rem;}
+.ticket-attendee-name{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;color:#111;}
+.ticket-attendee-org{font-size:12px;color:#888;margin-top:2px;}
+.ticket-mpesa-row{font-size:11.5px;color:#666;margin-top:.5rem;}
+.ticket-qr-wrap{flex-shrink:0;text-align:center;}
+.ticket-qr-wrap canvas,.ticket-qr-wrap img{border-radius:4px;}
+.ticket-qr-label{font-size:9px;color:#bbb;letter-spacing:.5px;text-transform:uppercase;margin-top:4px;}
+.ticket-number-row{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.25rem;background:#f9f6ef;}
+.ticket-number{font-family:monospace;font-size:1rem;font-weight:700;color:#111;letter-spacing:1.5px;}
+.ticket-price{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;color:var(--gold-dark);}
+/* Admin modals */
+.adm-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2500;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s;}
+.adm-overlay.open{opacity:1;pointer-events:all;}
+.adm-modal{background:#fff;border-radius:16px;width:100%;max-width:420px;max-height:92vh;overflow-y:auto;transform:translateY(12px);transition:transform .2s;box-shadow:0 20px 60px rgba(0,0,0,.2);}
+.adm-overlay.open .adm-modal{transform:translateY(0);}
+.adm-head{padding:1rem 1.5rem;border-bottom:1px solid #e8e1d0;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1;}
+.adm-head h3{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;}
+.adm-body{padding:1.5rem;}
+/* Poster upload */
+.poster-tabs{display:flex;gap:4px;margin-bottom:8px;background:#f9f6ef;border-radius:8px;padding:3px;}
+.poster-tab{flex:1;padding:.45rem .6rem;border:none;border-radius:6px;background:transparent;font-size:12px;font-weight:500;cursor:pointer;color:#888;font-family:'Inter',sans-serif;transition:all .15s;}
+.poster-tab.active{background:#fff;color:#111;box-shadow:0 1px 4px rgba(0,0,0,.1);}
+.poster-tab:hover:not(.active){color:#555;}
+.poster-drop{border:2px dashed #e8e1d0;border-radius:8px;padding:1.5rem;text-align:center;cursor:pointer;transition:all .2s;background:#fafaf9;position:relative;overflow:hidden;}
+.poster-drop:hover{border-color:var(--green);background:#f0fdf4;}
+.adm-delete-btn{color:#dc2626!important;border-color:#fca5a5!important;}
+.adm-delete-btn:hover{background:#fee2e2!important;}
+/* Admin bar in events section */
+.ev-admin-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:10px;}
+.ev-admin-controls{display:none;align-items:center;gap:8px;}
+.ev-admin-controls.visible{display:flex;}
+.btn-ev-add{display:inline-flex;align-items:center;gap:7px;font-size:13px;padding:.5rem 1.1rem;background:linear-gradient(135deg,var(--green),var(--green-bright));color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;transition:opacity .2s;}
+.btn-ev-add:hover{opacity:.88;}
+.btn-ev-adminout{font-size:12px;padding:.4rem .9rem;background:transparent;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.5);border-radius:5px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;}
+.btn-ev-adminout:hover{border-color:rgba(255,255,255,.35);color:#fff;}
+.btn-ev-admin-access{font-size:11px;padding:3px 10px;background:transparent;border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.2);border-radius:4px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;}
+.btn-ev-admin-access:hover{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.45);}
+.btn-ev-edit{font-size:11px;padding:3px 10px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);color:var(--gold);border-radius:4px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;}
+.btn-ev-edit:hover{background:rgba(245,158,11,.2);}
+.reg-modal-close{width:30px;height:30px;border-radius:6px;border:1px solid #e8e1d0;background:transparent;cursor:pointer;font-size:17px;line-height:1;color:#666;display:flex;align-items:center;justify-content:center;}
+.reg-modal-close:hover{background:#fee2e2;color:#dc2626;}
+.reg-modal-body{padding:1.5rem;}
+.rmb-banner{background:#f0fdf4;border:1px solid #a7f3d0;border-radius:8px;padding:.875rem 1rem;margin-bottom:1.1rem;}
+.rmb-banner h4{font-family:'Rajdhani',sans-serif;font-size:.95rem;font-weight:700;color:#065f46;margin-bottom:3px;}
+.rmb-banner p{font-size:12px;color:#047857;}
+.rm-form-group{margin-bottom:.875rem;}
+.rm-label{display:block;font-size:11.5px;color:#888;letter-spacing:.5px;text-transform:uppercase;margin-bottom:.35rem;}
+.rm-label span{color:#ef4444;}
+.rm-input,.rm-select,.rm-textarea{width:100%;background:#f9f6ef;border:1px solid #e8e1d0;border-radius:7px;padding:.65rem .9rem;font-family:'Inter',sans-serif;font-size:.875rem;color:#111;outline:none;transition:border-color .2s;}
+.rm-input:focus,.rm-select:focus,.rm-textarea:focus{border-color:var(--green);}
+.rm-textarea{resize:vertical;min-height:72px;}
+.rm-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.rm-error{font-size:11.5px;color:#dc2626;margin-top:.4rem;display:none;}
+.rm-submit{width:100%;padding:.85rem;background:linear-gradient(135deg,var(--green),var(--green-bright));color:#fff;border:none;border-radius:8px;font-size:.93rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;margin-top:.4rem;transition:opacity .2s;}
+.rm-submit:hover{opacity:.88;}
+.rm-success{text-align:center;padding:2rem 1rem;display:none;flex-direction:column;align-items:center;gap:10px;}
+.rm-success-icon{width:52px;height:52px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.rm-success h3{font-family:'Rajdhani',sans-serif;font-size:1.2rem;color:#065f46;}
+.rm-success p{font-size:.85rem;color:#555;max-width:280px;}
+.rm-wa-btn{display:inline-flex;align-items:center;gap:7px;padding:.65rem 1.25rem;background:#25D366;color:#fff;border:none;border-radius:7px;font-size:.875rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:none;margin-top:4px;}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:9rem 2rem 3rem;}
+.hero-golden-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(251,191,36,0.28) 0%,transparent 55%),radial-gradient(ellipse at 75% 25%,rgba(245,158,11,0.22) 0%,transparent 50%),radial-gradient(ellipse at 55% 90%,rgba(180,83,9,0.18) 0%,transparent 45%),linear-gradient(160deg,#0a0800 0%,#1a1200 30%,#0f0a00 60%,#050300 100%);pointer-events:none;}
+.golden-rays{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.golden-rays::before{content:'';position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:200%;height:120%;background:conic-gradient(from 260deg at 50% 0%,transparent 0deg,rgba(245,158,11,0.04) 15deg,transparent 30deg,rgba(251,191,36,0.06) 45deg,transparent 60deg,rgba(245,158,11,0.03) 75deg,transparent 90deg);animation:rayRotate 20s linear infinite;}
+@keyframes rayRotate{from{transform:translateX(-50%) rotate(0deg);}to{transform:translateX(-50%) rotate(360deg);}}
+.monitors-scene{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.monitor{position:absolute;opacity:0;animation:monFloat linear infinite;}
+.mon-body{background:rgba(245,158,11,0.08);border:1.5px solid rgba(245,158,11,0.2);border-radius:8px;position:relative;overflow:hidden;}
+.mon-screen{width:100%;height:100%;background:linear-gradient(135deg,rgba(21,101,192,0.15),rgba(46,125,50,0.1));display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:4px;}
+.mon-bar{height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(245,158,11,0.6),rgba(33,150,243,0.4));}
+.mon-bar:nth-child(2){width:70%;background:linear-gradient(90deg,rgba(67,160,71,0.5),transparent);}
+.mon-bar:nth-child(3){width:50%;background:linear-gradient(90deg,rgba(229,57,53,0.4),transparent);}
+.mon-stand{width:30%;height:6px;background:rgba(245,158,11,0.15);margin:0 auto;border-radius:0 0 4px 4px;}
+.mon-base{width:50%;height:3px;background:rgba(245,158,11,0.1);margin:0 auto;border-radius:2px;}
+@keyframes monFloat{0%{opacity:0;transform:translateY(60px) scale(.85);}8%{opacity:1;}85%{opacity:.7;}100%{opacity:0;transform:translateY(-80px) scale(1.05);}}
+.hero-content{text-align:center;max-width:820px;z-index:1;animation:fadeUp .9s ease forwards;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);border-radius:50px;padding:.4rem 1rem;font-size:11.5px;color:var(--gold);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:1.5rem;}
+.badge-pulse{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+.hero h1{font-family:'Rajdhani',sans-serif;font-size:clamp(2.8rem,6.5vw,4.8rem);font-weight:700;color:#fff;line-height:1.05;margin-bottom:1rem;}
+.h1-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.h1-blue{color:var(--blue-bright);}
+.h1-green{color:var(--green-bright);}
+.hero p{font-size:1.05rem;color:rgba(255,255,255,.6);max-width:560px;margin:0 auto 2.5rem;line-height:1.75;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;padding:.85rem 2rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:.93rem;letter-spacing:.4px;transition:transform .2s,box-shadow .2s;border:none;cursor:pointer;}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(245,158,11,.35);}
+.btn-outline{background:transparent;color:#fff;padding:.85rem 2rem;border-radius:8px;text-decoration:none;font-weight:500;font-size:.93rem;border:1px solid rgba(255,255,255,.22);transition:border-color .2s,background .2s;cursor:pointer;}
+.btn-outline:hover{border-color:var(--gold);background:rgba(245,158,11,.06);}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:580px;margin:3.5rem auto 0;}
+.stat{text-align:center;}
+.stat-num{font-family:'Rajdhani',sans-serif;font-size:2.4rem;font-weight:700;display:block;}
+.stat-label{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.8px;text-transform:uppercase;margin-top:2px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── SECTIONS ── */
+.section{padding:5rem 2rem;scroll-margin-top:92px;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.section-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;}
+.section-title{font-family:'Rajdhani',sans-serif;font-size:clamp(1.8rem,3.5vw,2.7rem);font-weight:700;color:#0D0D0D;line-height:1.15;margin-bottom:.75rem;}
+.section-sub{color:#555;font-size:1rem;line-height:1.7;max-width:520px;}
+.section-title .ag{color:var(--green);}
+.section-title .ab{color:var(--blue);}
+.section-title .ar{color:var(--red);}
+.section-title .agold{color:var(--gold-dark);}
+
+/* ── SERVICES ── */
+.services-bg{background:#f9f6ef;}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;margin-top:3rem;}
+.service-card{background:#fff;border:1px solid #e8e1d0;border-radius:14px;padding:1.75rem;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.1);}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.blue-top::before{background:linear-gradient(90deg,var(--blue),var(--blue-bright));}
+.green-top::before{background:linear-gradient(90deg,var(--green),var(--green-bright));}
+.red-top::before{background:linear-gradient(90deg,var(--red),var(--red-bright));}
+.gold-top::before{background:linear-gradient(90deg,var(--gold-dark),var(--gold));}
+.card-icon-wrap{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;font-size:20px;}
+.ci-blue{background:#EBF3FC;color:var(--blue);}
+.ci-green{background:#EBF5EB;color:var(--green);}
+.ci-red{background:#FDEAEA;color:var(--red);}
+.ci-gold{background:#FEF3C7;color:var(--gold-dark);}
+.service-card h3{font-family:'Rajdhani',sans-serif;font-size:1.2rem;font-weight:700;color:#111;margin-bottom:.5rem;}
+.service-card p{font-size:.875rem;color:#666;line-height:1.6;}
+.card-pill{display:inline-block;margin-top:1rem;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:.3rem .75rem;border-radius:20px;}
+.pill-blue{background:#EBF3FC;color:var(--blue);}
+.pill-green{background:#EBF5EB;color:var(--green);}
+.pill-red{background:#FDEAEA;color:var(--red);}
+.pill-gold{background:#FEF3C7;color:var(--gold-dark);}
+
+/* ── DASHBOARD ── */
+.btn-ev-dashboard{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:.38rem .85rem;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:var(--gold);border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;transition:all .2s;}
+.btn-ev-dashboard:hover{background:rgba(245,158,11,.2);border-color:var(--gold);}
+.dash-period-btn{font-size:11px;padding:.3rem .7rem;border-radius:5px;border:1px solid #e8e1d0;background:#f9f6ef;color:#666;cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;transition:all .2s;}
+.dash-period-btn.active{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;border-color:transparent;}
+.dash-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1rem;}
+.dash-kpi{background:#f9f6ef;border:1px solid #e8e1d0;border-radius:10px;padding:.85rem 1rem;}
+.dash-kpi-label{font-size:10.5px;color:#999;font-weight:500;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.35rem;}
+.dash-kpi-value{font-family:'Rajdhani',sans-serif;font-size:1.7rem;font-weight:700;color:#1a1200;line-height:1;}
+.dash-kpi-sub{font-size:10px;color:#aaa;margin-top:.25rem;}
+.dash-kpi-trend{font-size:10px;font-weight:600;margin-top:.3rem;}
+.dash-kpi-trend.up{color:#16a34a;}.dash-kpi-trend.down{color:#dc2626;}.dash-kpi-trend.neu{color:#999;}
+.dash-charts-row{display:flex;gap:.75rem;}
+.dash-card{background:#f9f6ef;border:1px solid #e8e1d0;border-radius:10px;padding:1rem 1.1rem;}
+.dash-card-title{font-size:12px;font-weight:700;color:#444;margin-bottom:.75rem;letter-spacing:.2px;}
+.dash-svc-bar-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.55rem;}
+.dash-svc-bar-label{font-size:11px;color:#555;width:130px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dash-svc-bar-track{flex:1;background:#e8e1d0;border-radius:99px;height:8px;overflow:hidden;}
+.dash-svc-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold-dark));transition:width .5s;}
+.dash-svc-bar-count{font-size:11px;color:#888;width:28px;text-align:right;flex-shrink:0;}
+.dash-sessions-table{width:100%;border-collapse:collapse;font-size:11.5px;}
+.dash-sessions-table th{text-align:left;color:#aaa;font-weight:600;padding:.3rem .5rem;border-bottom:1px solid #e8e1d0;font-size:10.5px;letter-spacing:.3px;text-transform:uppercase;}
+.dash-sessions-table td{padding:.4rem .5rem;color:#444;border-bottom:1px solid #f0ece4;vertical-align:middle;}
+.dash-sessions-table tr:last-child td{border-bottom:none;}
+.dash-scroll-badge{display:inline-block;padding:.15rem .45rem;border-radius:4px;font-size:10px;font-weight:600;}
+.dash-scroll-badge.high{background:#dcfce7;color:#16a34a;}
+.dash-scroll-badge.mid{background:#fef9c3;color:#a16207;}
+.dash-scroll-badge.low{background:#fee2e2;color:#dc2626;}
+@media(max-width:640px){.dash-kpi-row{grid-template-columns:repeat(2,1fr);}.dash-charts-row{flex-direction:column;}}
+.clients-section{background:linear-gradient(160deg,#0a0800,#130e00,#080500);}
+.clients-header{text-align:center;margin-bottom:2rem;}
+.clients-header .section-title{color:#fff;}
+.clients-header .section-sub{color:rgba(255,255,255,.5);margin:0 auto;}
+.client-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.18);border-radius:50px;padding:.3rem .7rem .3rem .45rem;text-decoration:none;transition:all .25s;cursor:pointer;}
+.client-pill:hover{background:rgba(245,158,11,0.14);border-color:rgba(245,158,11,0.5);transform:translateY(-2px);box-shadow:0 4px 14px rgba(245,158,11,0.12);}
+.client-pill-icon{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;flex-shrink:0;}
+.client-pill-name{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.78rem;color:#fff;letter-spacing:.2px;}
+.client-pill-arrow{font-size:8px;color:rgba(245,158,11,.5);margin-left:1px;transition:color .2s;}
+.client-pill:hover .client-pill-arrow{color:var(--gold);}
+/* Partner admin controls */
+.partner-admin-bar{display:none;align-items:center;justify-content:center;gap:8px;margin-top:1.25rem;}
+.partner-admin-bar.visible{display:flex;}
+.btn-partner-add{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:.4rem .9rem;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;transition:opacity .2s;}
+.btn-partner-add:hover{opacity:.85;}
+.client-pill-del{display:none;width:16px;height:16px;border-radius:50%;background:rgba(220,38,38,.75);border:none;color:#fff;font-size:9px;cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;line-height:1;padding:0;transition:background .2s;}
+.client-pill-del:hover{background:#dc2626;}
+.client-pill.admin-mode .client-pill-del{display:inline-flex;}
+/* Partner modal */
+.partner-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s;}
+.partner-modal-overlay.open{opacity:1;pointer-events:all;}
+.partner-modal{background:#fff;border-radius:16px;width:100%;max-width:420px;transform:translateY(12px);transition:transform .2s;box-shadow:0 20px 60px rgba(0,0,0,.2);}
+.partner-modal-overlay.open .partner-modal{transform:translateY(0);}
+.pm-head{padding:1rem 1.5rem;border-bottom:1px solid #e8e1d0;display:flex;align-items:center;justify-content:space-between;}
+.pm-head h3{font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;}
+.pm-body{padding:1.5rem;display:flex;flex-direction:column;gap:.875rem;}
+.pm-close{width:30px;height:30px;border-radius:6px;border:1px solid #e8e1d0;background:transparent;cursor:pointer;font-size:17px;color:#666;display:flex;align-items:center;justify-content:center;}
+.pm-close:hover{background:#fee2e2;color:#dc2626;}
+
+/* ── ABOUT ── */
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1100px;margin:0 auto;}
+.about-boxes{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.about-box{border-radius:12px;padding:1.5rem;text-align:center;border:1px solid #e8e1d0;}
+.about-box-num{font-family:'Rajdhani',sans-serif;font-size:2rem;font-weight:700;display:block;}
+.about-box-label{font-size:11px;color:#888;letter-spacing:.5px;text-transform:uppercase;}
+.point-list{list-style:none;margin-top:1.5rem;display:flex;flex-direction:column;gap:.75rem;}
+.point-list li{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;color:#555;line-height:1.5;}
+.point-icon{width:20px;height:20px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:10px;margin-top:1px;}
+
+/* ── CONTACT ── */
+.contact-section{background:#f9f6ef;}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.info-items{margin-top:2rem;display:flex;flex-direction:column;gap:1.25rem;}
+.info-item{display:flex;align-items:center;gap:14px;}
+.info-icon-wrap{width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.info-text{font-size:.9rem;color:#333;}
+.info-lbl{font-size:11px;color:#999;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px;}
+.contact-form{background:#fff;border:1px solid #e8e1d0;border-radius:16px;padding:2rem;box-shadow:0 4px 20px rgba(0,0,0,.05);}
+.form-row{margin-bottom:1rem;}
+.form-row label{display:block;font-size:11.5px;color:#888;letter-spacing:.5px;text-transform:uppercase;margin-bottom:.4rem;}
+.form-row input,.form-row textarea,.form-row select{width:100%;background:#f9f6ef;border:1px solid #e8e1d0;border-radius:8px;padding:.7rem 1rem;color:#111;font-family:'Inter',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s;}
+.form-row input:focus,.form-row textarea:focus{border-color:var(--gold);}
+.form-row textarea{resize:vertical;min-height:90px;}
+.form-submit{width:100%;margin-top:.5rem;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;border:none;padding:.9rem;border-radius:8px;font-weight:600;font-size:.93rem;cursor:pointer;letter-spacing:.4px;transition:opacity .2s;}
+.form-submit:hover{opacity:.88;}
+
+/* ── SME SECTION ── */
+.sme-section{background:linear-gradient(160deg,#060e00,#0d1a00,#030800);}
+.sme-header{text-align:center;margin-bottom:3rem;}
+.sme-header .section-title{color:#fff;}
+.sme-header .section-sub{color:rgba(255,255,255,.5);margin:0 auto;}
+.sme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-bottom:3rem;}
+.sme-card{background:rgba(67,160,71,0.06);border:1px solid rgba(67,160,71,0.2);border-radius:14px;padding:1.75rem;transition:transform .3s,box-shadow .3s,border-color .3s;}
+.sme-card:hover{transform:translateY(-5px);border-color:rgba(67,160,71,0.5);box-shadow:0 16px 40px rgba(67,160,71,0.12);}
+.sme-card-icon{width:48px;height:48px;border-radius:10px;background:rgba(67,160,71,0.15);color:var(--green-bright);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:1.25rem;}
+.sme-card h3{font-family:'Rajdhani',sans-serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:.5rem;}
+.sme-card p{font-size:.875rem;color:rgba(255,255,255,.5);line-height:1.6;}
+.sme-features{background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.15);border-radius:16px;padding:2.5rem;margin-top:1rem;}
+.sme-features-title{font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:1.5rem;display:flex;align-items:center;gap:10px;}
+.sme-features-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;}
+.sme-feat{display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:1rem;}
+.sme-feat-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.sme-feat-text{font-size:.875rem;color:rgba(255,255,255,.7);line-height:1.5;font-weight:500;}
+.sme-cta{text-align:center;margin-top:2.5rem;}
+.sme-cta p{color:rgba(255,255,255,.5);font-size:.9rem;margin-bottom:1rem;}
+
+/* ── KENYA REGISTRATION ── */
+.register-section{background:#fff;}
+.reg-intro{background:linear-gradient(135deg,#EBF5EB,#f9f6ef);border:1px solid #c8e6c9;border-radius:16px;padding:2rem;margin-bottom:2.5rem;display:flex;gap:1.5rem;align-items:flex-start;}
+.reg-intro-icon{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--green-bright));color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.reg-intro-text h3{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;color:#1B5E20;margin-bottom:.4rem;}
+.reg-intro-text p{font-size:.9rem;color:#388E3C;line-height:1.6;}
+.reg-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-bottom:2rem;}
+.reg-step{background:#fff;border:1px solid #e8e1d0;border-radius:14px;padding:1.5rem;position:relative;transition:transform .3s,box-shadow .3s;}
+.reg-step:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.08);}
+.reg-step-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;margin-bottom:1rem;flex-shrink:0;}
+.reg-step h4{font-family:'Rajdhani',sans-serif;font-size:1.05rem;font-weight:700;color:#111;margin-bottom:.4rem;}
+.reg-step p{font-size:.83rem;color:#666;line-height:1.55;}
+.reg-step .reg-badge{display:inline-block;margin-top:.75rem;font-size:11px;font-weight:600;padding:.25rem .65rem;border-radius:20px;}
+.reg-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem;}
+.reg-type{border-radius:12px;padding:1.25rem;border:2px solid transparent;cursor:pointer;transition:transform .2s;}
+.reg-type:hover{transform:scale(1.03);}
+.reg-type h4{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.3rem;}
+.reg-type p{font-size:.8rem;line-height:1.5;}
+.reg-type ul{margin-top:.5rem;padding-left:1rem;font-size:.8rem;}
+.reg-type ul li{margin-bottom:.2rem;}
+.reg-cta-box{background:linear-gradient(135deg,var(--gold),var(--gold-dark));border-radius:16px;padding:2rem;text-align:center;color:#fff;}
+.reg-cta-box h3{font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:700;margin-bottom:.5rem;}
+.reg-cta-box p{font-size:.9rem;opacity:.9;margin-bottom:1.25rem;}
+.reg-cta-box .btn-white{background:#fff;color:var(--gold-dark);border:none;padding:.8rem 1.75rem;border-radius:8px;font-weight:700;font-size:.9rem;cursor:pointer;margin:0 .4rem;letter-spacing:.3px;transition:transform .2s,box-shadow .2s;text-decoration:none;display:inline-block;}
+.reg-cta-box .btn-white:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.2);}
+
+/* ── FOOTER ── */
+footer{background:#0a0800;border-top:1px solid rgba(245,158,11,0.12);padding:2.5rem 2rem 2rem;text-align:center;}
+.footer-logo{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.4rem;color:#fff;margin-bottom:.5rem;}
+.footer-logo span{color:var(--gold);}
+.footer-social{display:flex;gap:1rem;justify-content:center;margin:1rem 0;}
+.social-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;transition:transform .2s,opacity .2s;}
+.social-btn:hover{transform:scale(1.12);opacity:.85;}
+.social-wa{background:#25D366;color:#fff;}
+.social-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);color:#fff;}
+.footer-links{display:flex;gap:1.5rem;justify-content:center;margin:.75rem 0;flex-wrap:wrap;}
+.footer-links a{font-size:12px;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-copy{font-size:11.5px;color:rgba(255,255,255,.25);margin-top:.5rem;}
+
+/* ── FLOATING BUTTONS ── */
+.floating-buttons{position:fixed;bottom:28px;right:24px;display:flex;flex-direction:column;gap:12px;z-index:9999;}
+.float-btn{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,.25);transition:transform .25s,box-shadow .25s;position:relative;}
+.float-btn:hover{transform:scale(1.12) translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.3);}
+.float-wa{background:#25D366;color:#fff;}
+.float-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);color:#fff;}
+.float-tooltip{position:absolute;right:62px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;font-family:'Inter',sans-serif;font-weight:500;padding:.3rem .75rem;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;}
+.float-btn:hover .float-tooltip{opacity:1;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:.75rem 1.25rem;}
+  .nav-links{display:none;}
+  .hero h1{font-size:2.4rem;}
+  .about-inner,.contact-inner{grid-template-columns:1fr;}
+  .hero-stats{grid-template-columns:repeat(3,1fr);}
+  .clients-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:480px){
+  .clients-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:.75rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-mark">M</div>
+    <div class="logo-text">MTN <span>Services</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#sme">SME &amp; Startups</a></li>
+    <li><a href="#register">Register in Kenya</a></li>
+    <li><a href="#clients">Partners</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button class="nav-manage-btn" id="navManageBtn" onclick="openAdminLogin()">
+      <i class="fa fa-lock" style="font-size:10px;margin-right:5px;"></i>Manage Events
+    </button>
+    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+      <i class="fa fa-bolt" style="margin-right:5px;font-size:11px;"></i>Get Started
+    </button>
+  </div>
+</nav>
+
+<!-- ── TICKER ── -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span><i class="fa fa-diamond" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>Digital Solutions</strong> &mdash; Transforming Businesses</span>
+    <span><i class="fa fa-chart-line" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>Data Analytics</strong> &mdash; Insights That Drive Growth</span>
+    <span><i class="fa fa-seedling" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>SME &amp; Startup Support</strong> &mdash; Incubation to Investor-Ready</span>
+    <span><i class="fa fa-code" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>Software Development</strong> &mdash; Built for Scale</span>
+    <span><i class="fa fa-flag" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>Business Registration Kenya</strong> &mdash; Certified in 7 Days</span>
+    <span><i class="fa fa-lightbulb" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>Innovation Design</strong> &mdash; Ideas Brought to Life</span>
+    <span><i class="fa fa-handshake" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>Full Consultancy</strong> &mdash; Strategy to Execution</span>
+    <span><i class="fa fa-map-marker-alt" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>Upper Hill, Nairobi</strong> &mdash; Serving East Africa</span>
+    <span><i class="fa fa-diamond" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>Digital Solutions</strong> &mdash; Transforming Businesses</span>
+    <span><i class="fa fa-chart-line" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>Data Analytics</strong> &mdash; Insights That Drive Growth</span>
+    <span><i class="fa fa-seedling" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>SME &amp; Startup Support</strong> &mdash; Incubation to Investor-Ready</span>
+    <span><i class="fa fa-code" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>Software Development</strong> &mdash; Built for Scale</span>
+    <span><i class="fa fa-flag" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>Business Registration Kenya</strong> &mdash; Certified in 7 Days</span>
+    <span><i class="fa fa-lightbulb" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>Innovation Design</strong> &mdash; Ideas Brought to Life</span>
+    <span><i class="fa fa-handshake" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>Full Consultancy</strong> &mdash; Strategy to Execution</span>
+    <span><i class="fa fa-map-marker-alt" style="font-size:9px;color:var(--gold);"></i> &nbsp;<strong>Upper Hill, Nairobi</strong> &mdash; Serving East Africa</span>
+  </div>
+</div>
+
+<!-- ── EVENTS TICKER ── -->
+<div class="events-ticker" id="eventsTicker">
+  <span class="events-ticker-label"><i class="fa fa-calendar-alt" style="font-size:9px;"></i>&nbsp; Events</span>
+  <div class="events-ticker-track" id="eventsTickerTrack"></div>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-golden-bg"></div>
+  <div class="golden-rays"></div>
+  <div class="monitors-scene" id="monitorsScene"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-pulse"></span> Nairobi&rsquo;s Digital Powerhouse</div>
+    <h1>Empowering Business<br>Through <span class="h1-gold">Innovation</span>,<br><span class="h1-blue">Design</span> &amp; <span class="h1-green">Data</span></h1>
+    <p>MTN Services delivers cutting-edge digital, analytical, and software solutions that help companies grow, connect, and perform at their absolute best.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-gold"><i class="fa fa-rocket" style="margin-right:7px;"></i>Explore Services</a>
+      <a href="#contact" class="btn-outline"><i class="fa fa-phone" style="margin-right:7px;"></i>Talk to Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" style="color:var(--gold-light);">150+</span><span class="stat-label">Clients Served</span></div>
+      <div class="stat"><span class="stat-num" style="color:var(--green-bright);">98%</span><span class="stat-label">Satisfaction Rate</span></div>
+      <div class="stat"><span class="stat-num" style="color:var(--blue-bright);">10+</span><span class="stat-label">Years Experience</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section class="section services-bg" id="services">
+  <div class="section-inner">
+    <div class="section-tag"><i class="fa fa-cogs" style="font-size:10px;"></i> &nbsp;What We Do</div>
+    <h2 class="section-title">Solutions Built for<br><span class="ag">Your Growth</span></h2>
+    <p class="section-sub">From strategy to execution, we deliver solutions that create real business impact across every industry.</p>
+    <div class="services-grid">
+      <div class="service-card blue-top">
+        <div class="card-icon-wrap ci-blue"><i class="fa fa-laptop-code"></i></div>
+        <h3>Software Development</h3>
+        <p>Custom web and mobile applications engineered for performance, scalability, and seamless user experiences.</p>
+        <span class="card-pill pill-blue">Development</span>
+      </div>
+      <div class="service-card green-top">
+        <div class="card-icon-wrap ci-green"><i class="fa fa-chart-bar"></i></div>
+        <h3>Data Analytics</h3>
+        <p>Transform raw data into actionable intelligence. We build dashboards, models, and reports that reveal the story in your numbers.</p>
+        <span class="card-pill pill-green">Analytics</span>
+      </div>
+      <div class="service-card red-top">
+        <div class="card-icon-wrap ci-red"><i class="fa fa-globe"></i></div>
+        <h3>Digital Transformation</h3>
+        <p>End-to-end digitization of your business processes &mdash; automating workflows, reducing costs, and unlocking new revenue streams.</p>
+        <span class="card-pill pill-red">Digital</span>
+      </div>
+      <div class="service-card gold-top">
+        <div class="card-icon-wrap ci-gold"><i class="fa fa-paint-brush"></i></div>
+        <h3>Innovation Design</h3>
+        <p>Human-centered design that turns complex ideas into intuitive, beautiful products that users love to interact with.</p>
+        <span class="card-pill pill-gold">Design</span>
+      </div>
+      <div class="service-card blue-top">
+        <div class="card-icon-wrap ci-blue"><i class="fa fa-shield-alt"></i></div>
+        <h3>Cybersecurity</h3>
+        <p>Protecting your digital assets with enterprise-grade security solutions, audits, and compliance management.</p>
+        <span class="card-pill pill-blue">Security</span>
+      </div>
+      <div class="service-card green-top">
+        <div class="card-icon-wrap ci-green"><i class="fa fa-cloud"></i></div>
+        <h3>Cloud Solutions</h3>
+        <p>Scalable cloud infrastructure design, migration, and management to keep your business agile and resilient.</p>
+        <span class="card-pill pill-green">Cloud</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EVENTS SECTION ── -->
+<section class="section events-section" id="events">
+  <div class="section-inner">
+    <div class="events-header">
+      <div class="section-tag" style="justify-content:center;"><i class="fa fa-calendar-check" style="font-size:10px;color:var(--green-bright);"></i>&nbsp; Upcoming Events</div>
+      <h2 class="section-title">Workshops, <span style="color:var(--green-bright);">Webinars</span> &amp; <span style="color:var(--gold);">Networking</span></h2>
+      <p class="section-sub">Join us in-person in Upper Hill, Nairobi or online — learn, connect, and grow with MTN Services.</p>
+    </div>
+    <div class="ev-admin-bar">
+      <div style="font-size:12px;color:rgba(255,255,255,.25);"></div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="ev-admin-controls" id="evAdminControls">
+          <button class="btn-ev-dashboard" onclick="openDashboard()"><i class="fa fa-chart-line" style="font-size:10px;"></i> Dashboard</button>
+          <button class="btn-ev-add" onclick="openAddEventForm()"><i class="fa fa-plus" style="font-size:10px;"></i> Add Event</button>
+          <button class="btn-ev-adminout" onclick="logoutAdmin()"><i class="fa fa-arrow-right-from-bracket" style="font-size:10px;margin-right:4px;"></i>Exit Admin</button>
+        </div>
+      </div>
+    </div>
+    <div class="events-grid-pub" id="pubEventsGrid"></div>
+  </div>
+</section>
+
+<!-- ── SHARE POPUP ── -->
+<div class="share-popup" id="sharePopup">
+  <div class="share-box">
+    <h3 id="shareEventTitle">Share this event</h3>
+    <p id="shareEventMeta"></p>
+    <div class="share-options">
+      <button class="share-opt" onclick="shareVia('whatsapp')"><i class="fa-brands fa-whatsapp" style="color:#25D366;"></i> WhatsApp</button>
+      <button class="share-opt" onclick="shareVia('twitter')"><i class="fa-brands fa-x-twitter" style="color:#fff;"></i> X / Twitter</button>
+      <button class="share-opt" onclick="shareVia('facebook')"><i class="fa-brands fa-facebook" style="color:#1877F2;"></i> Facebook</button>
+      <button class="share-opt" onclick="shareVia('linkedin')"><i class="fa-brands fa-linkedin" style="color:#0A66C2;"></i> LinkedIn</button>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.07);margin:.875rem 0;padding-top:.875rem;">
+      <div style="font-size:10.5px;color:rgba(255,255,255,.3);letter-spacing:.5px;text-transform:uppercase;margin-bottom:.6rem;">Export as standalone page</div>
+      <button id="exportEvBtn" onclick="exportEventPage()" style="width:100%;padding:.65rem 1rem;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:7px;color:#F59E0B;font-size:13px;font-weight:600;cursor:pointer;font-family:Inter,sans-serif;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;">
+        <i class="fa fa-download" style="margin-right:5px;font-size:11px;"></i>Export Event Page
+      </button>
+      <div style="font-size:11px;color:rgba(255,255,255,.25);margin-top:.4rem;text-align:center;">Downloads a complete HTML file with poster, details &amp; payment info</div>
+    </div>
+    <div class="share-link-row">
+      <input class="share-link-input" id="shareLinkInput" readonly/>
+      <button class="btn-copy-link" id="copyLinkBtn" onclick="copyShareLink()">Copy link</button>
+    </div>
+    <button class="share-close" onclick="closeSharePopup()">Close</button>
+  </div>
+</div>
+
+<!-- ── REGISTRATION MODAL (3-step) ── -->
+<div class="reg-modal-overlay" id="regModalOverlay">
+  <div class="reg-modal">
+    <div class="reg-modal-head">
+      <div>
+        <h3 id="regModalHeading">Reserve Your Spot</h3>
+        <div class="reg-steps-indicator" id="regStepsIndicator">
+          <span class="rsi-step active" id="rsi1">1 Details</span>
+          <span class="rsi-arrow">›</span>
+          <span class="rsi-step" id="rsi2">2 Payment</span>
+          <span class="rsi-arrow">›</span>
+          <span class="rsi-step" id="rsi3">3 Ticket</span>
+        </div>
+      </div>
+      <button class="reg-modal-close" onclick="closeRegModal()">×</button>
+    </div>
+    <div class="reg-modal-body">
+
+      <!-- STEP 1: DETAILS -->
+      <div id="rmStep1">
+        <div class="rmb-banner" id="rmBanner">
+          <h4 id="rmEventTitle"></h4>
+          <p id="rmEventMeta"></p>
+        </div>
+        <div class="rm-2col">
+          <div class="rm-form-group">
+            <label class="rm-label">First name <span>*</span></label>
+            <input type="text" id="rmFname" class="rm-input" placeholder="Jane"/>
+          </div>
+          <div class="rm-form-group">
+            <label class="rm-label">Last name <span>*</span></label>
+            <input type="text" id="rmLname" class="rm-input" placeholder="Mwangi"/>
+          </div>
+        </div>
+        <div class="rm-form-group">
+          <label class="rm-label">Email <span>*</span></label>
+          <input type="email" id="rmEmail" class="rm-input" placeholder="jane@company.co.ke"/>
+        </div>
+        <div class="rm-form-group">
+          <label class="rm-label">Phone / WhatsApp <span>*</span></label>
+          <input type="tel" id="rmPhone" class="rm-input" placeholder="+254 7XX XXX XXX"/>
+        </div>
+        <div class="rm-form-group">
+          <label class="rm-label">Business / Organisation <span>*</span></label>
+          <input type="text" id="rmBiz" class="rm-input" placeholder="e.g. Acme Ltd"/>
+        </div>
+        <div class="rm-form-group">
+          <label class="rm-label">Your Role <span>*</span></label>
+          <select id="rmRole" class="rm-select">
+            <option value="">— Select role —</option>
+            <option>Business Owner / Founder</option>
+            <option>CEO / Director</option>
+            <option>IT / Tech Manager</option>
+            <option>Operations Manager</option>
+            <option>Finance Manager</option>
+            <option>Student / Researcher</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="rm-form-group">
+          <label class="rm-label">Any question? <em style="color:#bbb;font-size:11px;">(optional)</em></label>
+          <textarea id="rmNote" class="rm-textarea" rows="2" placeholder="Optional..."></textarea>
+        </div>
+        <div class="rm-error" id="rmError">Please fill in all required fields.</div>
+        <button class="rm-submit" onclick="goToPayment()">Next — Proceed to Payment <i class="fa fa-arrow-right" style="margin-left:6px;font-size:12px;"></i></button>
+      </div>
+
+      <!-- STEP 2: PAYMENT -->
+      <div id="rmStep2" style="display:none;">
+        <div class="pay-header">
+          <div class="pay-icon"><i class="fa fa-mobile-screen-button"></i></div>
+          <h4>Pay via M-Pesa</h4>
+          <p>Complete payment on your phone, then paste the confirmation code below.</p>
+        </div>
+        <div class="pay-details-grid">
+          <div class="pay-detail-box">
+            <div class="pay-detail-label">Paybill Number</div>
+            <div class="pay-detail-value" id="payBillDisplay">522533</div>
+            <button class="pay-copy-btn" onclick="copyPayDetail('522533',this)"><i class="fa fa-copy"></i></button>
+          </div>
+          <div class="pay-detail-box">
+            <div class="pay-detail-label">Account Number</div>
+            <div class="pay-detail-value" id="payAccDisplay">7974000</div>
+            <button class="pay-copy-btn" onclick="copyPayDetail('7974000',this)"><i class="fa fa-copy"></i></button>
+          </div>
+          <div class="pay-detail-box" style="grid-column:1/-1;">
+            <div class="pay-detail-label">Amount</div>
+            <div class="pay-detail-value" style="color:var(--green);" id="payAmountDisplay">Ksh 1,350</div>
+          </div>
+        </div>
+        <div class="pay-steps-list">
+          <div class="pay-step-item"><span class="pay-step-num">1</span>Go to M-Pesa on your phone</div>
+          <div class="pay-step-item"><span class="pay-step-num">2</span>Select <strong>Lipa na M-Pesa → Paybill</strong></div>
+          <div class="pay-step-item"><span class="pay-step-num">3</span>Business No: <strong>522533</strong> &nbsp;·&nbsp; Account: <strong>7974000</strong></div>
+          <div class="pay-step-item"><span class="pay-step-num">4</span>Amount: <strong id="payAmountStep">Ksh 1,350</strong></div>
+          <div class="pay-step-item"><span class="pay-step-num">5</span>Enter PIN and confirm</div>
+        </div>
+        <div class="rm-form-group" style="margin-top:1.25rem;">
+          <label class="rm-label">M-Pesa Transaction Code <span>*</span></label>
+          <input type="text" id="rmMpesaCode" class="rm-input" placeholder="e.g. QHX7B3K2MP" style="font-family:monospace;font-size:1rem;letter-spacing:1px;text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()"/>
+          <div style="font-size:11px;color:#999;margin-top:4px;">Paste the code from your M-Pesa SMS confirmation</div>
+        </div>
+        <div class="rm-error" id="rmPayError">Please enter your M-Pesa transaction code to continue.</div>
+        <button class="rm-submit" id="confirmRegBtn" onclick="confirmPayment()"><i class="fa fa-check-circle" style="margin-right:7px;"></i>Confirm Registration</button>
+        <button class="rm-back-btn" onclick="backToDetails()"><i class="fa fa-arrow-left" style="margin-right:6px;font-size:11px;"></i>Back</button>
+      </div>
+
+      <!-- STEP 3: TICKET -->
+      <div id="rmStep3" style="display:none;">
+        <div class="ticket-wrap" id="ticketWrap">
+          <div class="ticket-top-band"></div>
+          <div class="ticket-header">
+            <div class="ticket-logo-mark">M</div>
+            <div>
+              <div class="ticket-brand">MTN Services</div>
+              <div class="ticket-event-type" id="tkType"></div>
+            </div>
+          </div>
+          <div class="ticket-event-name" id="tkEventName"></div>
+          <div class="ticket-meta-row">
+            <div class="ticket-meta-item"><i class="fa fa-calendar" style="color:var(--gold);margin-right:5px;font-size:10px;"></i><span id="tkDate"></span></div>
+            <div class="ticket-meta-item"><i class="fa fa-location-dot" style="color:var(--gold);margin-right:5px;font-size:10px;"></i><span id="tkLocation"></span></div>
+          </div>
+          <div class="ticket-divider"><span>ATTENDEE</span></div>
+          <div class="ticket-attendee-row">
+            <div>
+              <div class="ticket-attendee-name" id="tkName"></div>
+              <div class="ticket-attendee-org" id="tkOrg"></div>
+              <div class="ticket-mpesa-row"><i class="fa fa-mobile-screen-button" style="color:#43A047;margin-right:5px;font-size:10px;"></i>M-Pesa: <span id="tkMpesa" style="font-family:monospace;font-weight:600;"></span></div>
+            </div>
+            <div class="ticket-qr-wrap">
+              <div id="tkQrCode"></div>
+              <div class="ticket-qr-label">Scan to verify</div>
+            </div>
+          </div>
+          <div class="ticket-divider"><span>TICKET</span></div>
+          <div class="ticket-number-row">
+            <div class="ticket-number" id="tkNumber"></div>
+            <div class="ticket-price" id="ticketPriceDisplay">Ksh 1,350 <span style="color:#43A047;font-size:10px;font-weight:400;">PAID</span></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:1rem;">
+          <button class="rm-submit" style="flex:1;" onclick="downloadTicket()"><i class="fa fa-download" style="margin-right:6px;"></i>Download Ticket</button>
+          <a class="rm-wa-btn" id="rmWaBtn" href="#" target="_blank" style="flex:1;justify-content:center;"><i class="fa-brands fa-whatsapp"></i> WhatsApp MTN</a>
+        </div>
+        <button class="rm-back-btn" onclick="closeRegModal()">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── ADMIN LOGIN MODAL ── -->
+<div class="adm-overlay" id="admOverlay">
+  <div class="adm-modal">
+    <div class="adm-head">
+      <div>
+        <h3>Events Manager</h3>
+        <div style="font-size:11px;color:#999;margin-top:2px;">MTN Services Admin</div>
+      </div>
+      <button class="reg-modal-close" onclick="closeAdminModal()">×</button>
+    </div>
+    <div class="adm-body">
+      <div class="rm-form-group">
+        <label class="rm-label">Password</label>
+        <div style="position:relative;">
+          <input type="password" id="admPw" class="rm-input" placeholder="Enter password" onkeydown="if(event.key==='Enter')doAdminLogin()" style="font-size:1rem;padding-right:44px;"/>
+          <button onclick="toggleAdmPw(this)" type="button" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#aaa;font-size:14px;padding:4px;"><i class="fa fa-eye"></i></button>
+        </div>
+        <div class="rm-error" id="admPwErr" style="margin-top:5px;">Incorrect password.</div>
+      </div>
+      <button class="rm-submit" onclick="doAdminLogin()"><i class="fa fa-right-to-bracket" style="margin-right:7px;"></i>Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DASHBOARD MODAL ── -->
+<div class="adm-overlay" id="dashOverlay" style="align-items:flex-start;padding-top:0;">
+  <div class="adm-modal" style="max-width:820px;width:100%;margin:0 auto;border-radius:0 0 16px 16px;max-height:92vh;overflow-y:auto;">
+    <div class="adm-head" style="position:sticky;top:0;z-index:10;background:#fff;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;"><i class="fa fa-chart-line" style="color:#fff;font-size:13px;"></i></div>
+        <div>
+          <h3 style="margin:0;">Analytics Dashboard</h3>
+          <div style="font-size:11px;color:#999;margin-top:1px;">MTN Services · Visitor Insights</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="dash-period-btn active" id="dbPeriodWeek" onclick="setDashPeriod('week')">Week</button>
+        <button class="dash-period-btn" id="dbPeriodMonth" onclick="setDashPeriod('month')">Month</button>
+        <button class="dash-period-btn" id="dbPeriodYear" onclick="setDashPeriod('year')">Year</button>
+        <button class="reg-modal-close" onclick="closeDashboard()" style="margin-left:4px;">×</button>
+      </div>
+    </div>
+    <div style="padding:1.25rem 1.5rem 1.5rem;">
+      <!-- KPI ROW -->
+      <div class="dash-kpi-row" id="dashKpiRow"></div>
+      <!-- CHARTS ROW -->
+      <div class="dash-charts-row">
+        <!-- Visitors over time -->
+        <div class="dash-card" style="flex:2;">
+          <div class="dash-card-title"><i class="fa fa-users" style="color:var(--gold);margin-right:6px;font-size:11px;"></i>Visitors Over Time</div>
+          <canvas id="dashVisitChart" height="160"></canvas>
+        </div>
+        <!-- Scroll depth -->
+        <div class="dash-card" style="flex:1;">
+          <div class="dash-card-title"><i class="fa fa-arrow-down" style="color:#60a5fa;margin-right:6px;font-size:11px;"></i>Scroll Depth</div>
+          <canvas id="dashScrollChart" height="160"></canvas>
+        </div>
+      </div>
+      <!-- SERVICES INTERACTIONS -->
+      <div class="dash-card" style="margin-top:1rem;">
+        <div class="dash-card-title"><i class="fa fa-hand-pointer" style="color:#34d399;margin-right:6px;font-size:11px;"></i>Service Interactions</div>
+        <div id="dashServiceBars"></div>
+      </div>
+      <!-- RECENT SESSIONS -->
+      <div class="dash-card" style="margin-top:1rem;">
+        <div class="dash-card-title"><i class="fa fa-clock" style="color:#f472b6;margin-right:6px;font-size:11px;"></i>Recent Sessions <span id="dashSessionCount" style="font-size:11px;color:#aaa;font-weight:400;margin-left:6px;"></span></div>
+        <div id="dashSessionsTable"></div>
+      </div>
+      <!-- CLEAR DATA -->
+      <div style="text-align:right;margin-top:1rem;">
+        <button onclick="clearAnalyticsData()" style="font-size:11px;color:#f87171;background:none;border:1px solid rgba(248,113,113,.3);border-radius:6px;padding:.3rem .75rem;cursor:pointer;">
+          <i class="fa fa-trash" style="margin-right:4px;"></i>Clear Analytics Data
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ADMIN EVENT FORM MODAL ── -->
+<div class="adm-overlay" id="evFormOverlay">
+  <div class="adm-modal" style="max-width:580px;">
+    <div class="adm-head">
+      <h3 id="evFormHeading">Add New Event</h3>
+      <button class="reg-modal-close" onclick="closeEvForm()">×</button>
+    </div>
+    <div class="adm-body">
+      <input type="hidden" id="evFormId"/>
+
+      <!-- POSTER SECTION WITH TABS -->
+      <div class="rm-form-group">
+        <label class="rm-label">Event Poster</label>
+        <div class="poster-tabs">
+          <button class="poster-tab active" id="ptabUpload" onclick="switchPosterTab('upload')"><i class="fa fa-upload" style="margin-right:5px;font-size:10px;"></i>Upload Image</button>
+          <button class="poster-tab" id="ptabGenerate" onclick="switchPosterTab('generate')"><i class="fa fa-wand-magic-sparkles" style="margin-right:5px;font-size:10px;"></i>Generate Poster</button>
+          <button class="poster-tab" id="ptabReview" onclick="switchPosterTab('review')" style="display:none;"><i class="fa fa-eye" style="margin-right:5px;font-size:10px;"></i>Preview</button>
+        </div>
+
+        <!-- Upload tab -->
+        <div id="posterTabUpload">
+          <div class="poster-drop" id="posterDrop" onclick="document.getElementById('posterFileInput').click()">
+            <input type="file" id="posterFileInput" accept="image/*" style="display:none;" onchange="handlePosterFile(event)"/>
+            <div id="posterDropInner">
+              <i class="fa fa-cloud-arrow-up" style="font-size:24px;color:#43A047;margin-bottom:8px;display:block;"></i>
+              <div style="font-size:13px;color:#555;">Click to upload image <span style="color:#43A047;font-weight:600;">(JPG / PNG · 16:9 recommended)</span></div>
+            </div>
+            <img id="posterPreviewImg" style="display:none;width:100%;max-height:180px;object-fit:cover;border-radius:6px;"/>
+            <button id="posterRemoveBtn" style="display:none;position:absolute;top:6px;right:6px;background:rgba(0,0,0,.55);color:#fff;border:none;border-radius:4px;padding:3px 8px;font-size:11px;cursor:pointer;" onclick="clearPoster(event)">Remove</button>
+          </div>
+        </div>
+
+        <!-- Generate tab -->
+        <div id="posterTabGenerate" style="display:none;">
+          <div style="background:#f9f6ef;border:1px solid #e8e1d0;border-radius:10px;padding:1.1rem;margin-bottom:10px;">
+            <div style="font-size:12px;color:#555;margin-bottom:.75rem;line-height:1.5;"><i class="fa fa-wand-magic-sparkles" style="color:var(--gold-dark);margin-right:5px;"></i>Auto-generates a branded event poster from your event details. Fill in the title and description first for best results.</div>
+            <div class="rm-2col" style="margin-bottom:.75rem;">
+              <div class="rm-form-group" style="margin-bottom:0;">
+                <label class="rm-label">Colour Theme</label>
+                <select id="posterTheme" class="rm-select">
+                  <option value="gold">Gold &amp; Dark (MTN brand)</option>
+                  <option value="green">Green &amp; Dark</option>
+                  <option value="blue">Blue &amp; White</option>
+                  <option value="red">Red &amp; Black</option>
+                </select>
+              </div>
+              <div class="rm-form-group" style="margin-bottom:0;">
+                <label class="rm-label">Visual Style</label>
+                <select id="posterStyle" class="rm-select">
+                  <option value="modern">Modern Minimal</option>
+                  <option value="bold">Bold & Geometric</option>
+                  <option value="elegant">Elegant Dark</option>
+                </select>
+              </div>
+            </div>
+            <button class="rm-submit" style="margin-top:0;" id="genPosterBtn" onclick="generateCanvasPoster()">
+              <i class="fa fa-wand-magic-sparkles" style="margin-right:7px;"></i>Generate Poster
+            </button>
+          </div>
+          <canvas id="posterCanvas" style="display:none;width:100%;border-radius:8px;border:1px solid #e8e1d0;"></canvas>
+          <div id="genPosterActions" style="display:none;margin-top:8px;display:none;gap:8px;">
+            <button onclick="usePosterFromCanvas()" style="flex:1;padding:.6rem;background:var(--green);color:#fff;border:none;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;font-family:Inter,sans-serif;"><i class="fa fa-check" style="margin-right:5px;"></i>Use this poster</button>
+            <button onclick="generateCanvasPoster()" style="flex:1;padding:.6rem;background:transparent;border:1px solid #e8e1d0;border-radius:7px;font-size:13px;color:#555;cursor:pointer;font-family:Inter,sans-serif;"><i class="fa fa-rotate" style="margin-right:5px;"></i>Regenerate</button>
+          </div>
+        </div>
+
+        <!-- Review/preview tab -->
+        <div id="posterTabReview" style="display:none;">
+          <div style="border-radius:10px;overflow:hidden;border:1px solid #e8e1d0;">
+            <img id="posterReviewImg" style="width:100%;max-height:240px;object-fit:cover;display:block;"/>
+          </div>
+          <button onclick="clearPoster();switchPosterTab('upload')" style="margin-top:8px;width:100%;padding:.55rem;background:transparent;border:1px solid #fca5a5;border-radius:7px;font-size:12px;color:#dc2626;cursor:pointer;font-family:Inter,sans-serif;">Remove poster</button>
+        </div>
+      </div>
+
+      <div class="rm-form-group">
+        <label class="rm-label">Event Title <span style="color:#ef4444;">*</span></label>
+        <input type="text" id="evFTitle" class="rm-input" placeholder="e.g. Cybersecurity Essentials for SMEs"/>
+      </div>
+      <div class="rm-2col">
+        <div class="rm-form-group">
+          <label class="rm-label">Type <span style="color:#ef4444;">*</span></label>
+          <select id="evFType" class="rm-select">
+            <option value="">— Select —</option>
+            <option value="workshop">Workshop</option>
+            <option value="webinar">Webinar</option>
+            <option value="networking">Networking</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="rm-form-group">
+          <label class="rm-label">Max Seats <span style="color:#ef4444;">*</span></label>
+          <input type="number" id="evFSeats" class="rm-input" placeholder="50" min="1"/>
+        </div>
+      </div>
+      <div class="rm-form-group">
+        <label class="rm-label">Ticket Price (Ksh) <span style="color:#ef4444;">*</span></label>
+        <div style="position:relative;">
+          <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;color:#888;font-weight:500;">Ksh</span>
+          <input type="number" id="evFPrice" class="rm-input" placeholder="1350" min="0" style="padding-left:44px;"/>
+        </div>
+        <div style="font-size:11px;color:#aaa;margin-top:3px;">Enter 0 for free events</div>
+      </div>
+      <div class="rm-2col">
+        <div class="rm-form-group">
+          <label class="rm-label">Date <span style="color:#ef4444;">*</span></label>
+          <input type="date" id="evFDate" class="rm-input"/>
+        </div>
+        <div class="rm-form-group">
+          <label class="rm-label">Time <span style="color:#ef4444;">*</span></label>
+          <input type="time" id="evFTime" class="rm-input"/>
+        </div>
+      </div>
+      <div class="rm-form-group">
+        <label class="rm-label">Location / Format <span style="color:#ef4444;">*</span></label>
+        <input type="text" id="evFLocation" class="rm-input" placeholder="e.g. Online · Zoom or In-person · Upper Hill"/>
+      </div>
+      <div class="rm-form-group">
+        <label class="rm-label">Description</label>
+        <textarea id="evFDesc" class="rm-textarea" rows="3" placeholder="What attendees will experience..."></textarea>
+      </div>
+      <div class="rm-error" id="evFError">Please fill in all required fields.</div>
+      <button class="rm-submit" id="evFSaveBtn" onclick="saveEventForm()"><i class="fa fa-floppy-disk" style="margin-right:7px;"></i>Save Event</button>
+      <button class="rm-back-btn adm-delete-btn" id="evFDeleteBtn" style="display:none;color:#dc2626;border-color:#fca5a5;" onclick="deleteEventForm()"><i class="fa fa-trash" style="margin-right:5px;font-size:11px;"></i>Delete this event</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── SME & STARTUP SUPPORT ── -->
+<section class="section sme-section" id="sme">
+  <div class="section-inner">
+    <div class="sme-header">
+      <div class="section-tag" style="justify-content:center;"><i class="fa fa-seedling" style="font-size:10px;color:var(--green-bright);"></i>&nbsp; SME &amp; Startup Support</div>
+      <h2 class="section-title">We Help <span style="color:var(--gold);">Startups</span> &amp; SMEs <span style="color:var(--green-bright);">Thrive</span></h2>
+      <p class="section-sub">From ideation to investor-ready — MTN Services walks the journey with every entrepreneur and growing business in East Africa.</p>
+    </div>
+
+    <div class="sme-grid">
+      <div class="sme-card">
+        <div class="sme-card-icon"><i class="fa fa-egg"></i></div>
+        <h3>Business Incubation</h3>
+        <p>A structured environment where early-stage businesses receive hands-on support, resources, workspace access, and expert guidance to move from idea to market.</p>
+      </div>
+      <div class="sme-card">
+        <div class="sme-card-icon"><i class="fa fa-user-tie"></i></div>
+        <h3>Mentorship Programs</h3>
+        <p>Get connected with seasoned entrepreneurs, industry experts, and business leaders who provide tailored advice, accountability, and strategic direction.</p>
+      </div>
+      <div class="sme-card">
+        <div class="sme-card-icon"><i class="fa fa-flask"></i></div>
+        <h3>Product &amp; Service Validation</h3>
+        <p>We help you test your idea in the real market before heavy investment — through customer discovery, MVP design, surveys, and market fit analysis.</p>
+      </div>
+      <div class="sme-card">
+        <div class="sme-card-icon"><i class="fa fa-file-powerpoint"></i></div>
+        <h3>Pitch Deck Preparation</h3>
+        <p>Compelling, investor-grade pitch decks crafted by our design and strategy team — covering market opportunity, financials, traction, and vision.</p>
+      </div>
+      <div class="sme-card">
+        <div class="sme-card-icon"><i class="fa fa-handshake"></i></div>
+        <h3>Investor Connections</h3>
+        <p>Access our curated network of angel investors, VCs, DFIs, and grant programmes active in East Africa — we make warm introductions that open doors.</p>
+      </div>
+      <div class="sme-card">
+        <div class="sme-card-icon"><i class="fa fa-chart-line"></i></div>
+        <h3>Growth Strategy</h3>
+        <p>Data-driven market entry and scaling strategies tailored to Kenyan and East African business landscapes — so you grow smart, not just fast.</p>
+      </div>
+    </div>
+
+    <div class="sme-features">
+      <div class="sme-features-title"><i class="fa fa-star" style="color:var(--gold);font-size:16px;"></i> Full Consultancy Offering</div>
+      <div class="sme-features-list">
+        <div class="sme-feat">
+          <div class="sme-feat-icon" style="background:rgba(245,158,11,.15);color:var(--gold);"><i class="fa fa-file-alt"></i></div>
+          <div class="sme-feat-text">Business Plan &amp; Feasibility Studies</div>
+        </div>
+        <div class="sme-feat">
+          <div class="sme-feat-icon" style="background:rgba(33,150,243,.15);color:var(--blue-bright);"><i class="fa fa-balance-scale"></i></div>
+          <div class="sme-feat-text">Legal &amp; Compliance Advisory</div>
+        </div>
+        <div class="sme-feat">
+          <div class="sme-feat-icon" style="background:rgba(67,160,71,.15);color:var(--green-bright);"><i class="fa fa-coins"></i></div>
+          <div class="sme-feat-text">Financial Modeling &amp; Projections</div>
+        </div>
+        <div class="sme-feat">
+          <div class="sme-feat-icon" style="background:rgba(229,57,53,.15);color:var(--red-bright);"><i class="fa fa-bullhorn"></i></div>
+          <div class="sme-feat-text">Brand Identity &amp; Marketing Strategy</div>
+        </div>
+        <div class="sme-feat">
+          <div class="sme-feat-icon" style="background:rgba(245,158,11,.15);color:var(--gold);"><i class="fa fa-sitemap"></i></div>
+          <div class="sme-feat-text">Organizational Structure Design</div>
+        </div>
+        <div class="sme-feat">
+          <div class="sme-feat-icon" style="background:rgba(33,150,243,.15);color:var(--blue-bright);"><i class="fa fa-globe-africa"></i></div>
+          <div class="sme-feat-text">Regional Expansion Roadmaps</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sme-cta">
+      <p>Ready to launch or scale your business?</p>
+      <a href="#contact" class="btn-gold"><i class="fa fa-rocket" style="margin-right:7px;"></i>Start Your Journey</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── REGISTER IN KENYA / TANZANIA── -->
+<section class="section register-section" id="register">
+  <div class="section-inner">
+    <div class="section-tag"><i class="fa fa-flag" style="font-size:10px;color:var(--green);"></i>&nbsp; Kenya Business Registration</div>
+    <h2 class="section-title">Register Your Business<br><span class="ag">in Kenya</span> — We Handle It All</h2>
+    <p class="section-sub" style="margin-bottom:2rem;">MTN Services is your end-to-end registration partner. We handle paperwork, filings, and compliance so you can focus on building your business.</p>
+
+    <div class="reg-intro">
+      <div class="reg-intro-icon"><i class="fa fa-shield-alt"></i></div>
+      <div class="reg-intro-text">
+        <h3>Official Kenya Business Registration Through the Business Registration Service (BRS)</h3>
+        <p>All businesses operating in Kenya must be registered through the <strong>Business Registration Service (BRS)</strong> under the Attorney General&rsquo;s office. We manage the entire process — from name search to certificate of incorporation — via the eCitizen portal, ensuring full compliance with the Companies Act 2015 and Business Registration Act.</p>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1.5rem;">
+      <div class="section-tag"><i class="fa fa-building" style="font-size:10px;"></i>&nbsp; Choose Your Business Structure</div>
+    </div>
+    <div class="reg-types">
+      <div class="reg-type" style="background:#EBF5EB;border-color:#A5D6A7;">
+        <h4 style="color:var(--green);">Sole Proprietorship</h4>
+        <p style="color:#388E3C;">Best for solo entrepreneurs &amp; freelancers</p>
+        <ul style="color:#388E3C;">
+          <li>Fastest to register</li>
+          <li>Low cost (~KES 950)</li>
+          <li>Owner bears all liability</li>
+          <li>Annual renewal required</li>
+        </ul>
+      </div>
+      <div class="reg-type" style="background:#EBF3FC;border-color:#90CAF9;">
+        <h4 style="color:var(--blue);">Private Limited Company</h4>
+        <p style="color:var(--blue-mid);">Best for growing SMEs &amp; startups</p>
+        <ul style="color:var(--blue-mid);">
+          <li>Separate legal entity</li>
+          <li>Limited liability protection</li>
+          <li>Up to 50 shareholders</li>
+          <li>~KES 10,650 government fees</li>
+        </ul>
+      </div>
+      <div class="reg-type" style="background:#FEF3C7;border-color:#FCD34D;">
+        <h4 style="color:var(--gold-dark);">Partnership</h4>
+        <p style="color:#92400E;">Best for 2–20 co-founders</p>
+        <ul style="color:#92400E;">
+          <li>Shared profits &amp; decisions</li>
+          <li>Simple structure</li>
+          <li>Partnership deed required</li>
+          <li>Joint &amp; several liability</li>
+        </ul>
+      </div>
+      <div class="reg-type" style="background:#FDEAEA;border-color:#EF9A9A;">
+        <h4 style="color:var(--red);">NGO / Social Enterprise</h4>
+        <p style="color:var(--red-light);">Best for impact-driven organizations</p>
+        <ul style="color:var(--red-light);">
+          <li>Registered under NGO Board</li>
+          <li>Tax exemption benefits</li>
+          <li>Donor-eligible structure</li>
+          <li>Strict governance required</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1.5rem;">
+      <div class="section-tag"><i class="fa fa-list-ol" style="font-size:10px;"></i>&nbsp; Registration Process</div>
+    </div>
+    <div class="reg-steps">
+      <div class="reg-step">
+        <div class="reg-step-num" style="background:#EBF5EB;color:var(--green);">1</div>
+        <h4>Business Name Search</h4>
+        <p>We conduct a name availability search on the BRS portal to ensure your preferred name is available and compliant with naming guidelines.</p>
+        <span class="reg-badge" style="background:#EBF5EB;color:var(--green);">1–2 Days</span>
+      </div>
+      <div class="reg-step">
+        <div class="reg-step-num" style="background:#EBF3FC;color:var(--blue);">2</div>
+        <h4>Document Preparation</h4>
+        <p>We prepare all required documents — Memorandum &amp; Articles of Association, CR1/CR8 forms, director IDs, KRA PIN certificates.</p>
+        <span class="reg-badge" style="background:#EBF3FC;color:var(--blue);">2–3 Days</span>
+      </div>
+      <div class="reg-step">
+        <div class="reg-step-num" style="background:#FEF3C7;color:var(--gold-dark);">3</div>
+        <h4>eCitizen Submission</h4>
+        <p>We file all documents through the official eCitizen / BRS portal and pay government fees on your behalf. A company PIN is obtained from KRA.</p>
+        <span class="reg-badge" style="background:#FEF3C7;color:var(--gold-dark);">Same Day</span>
+      </div>
+      <div class="reg-step">
+        <div class="reg-step-num" style="background:#FDEAEA;color:var(--red);">4</div>
+        <h4>Certificate Issued</h4>
+        <p>Receive your official Certificate of Incorporation / Business Registration and CR12 (list of directors) — valid indefinitely for limited companies.</p>
+        <span class="reg-badge" style="background:#FDEAEA;color:var(--red);">3–7 Days Total</span>
+      </div>
+      <div class="reg-step">
+        <div class="reg-step-num" style="background:#EBF5EB;color:var(--green);">5</div>
+        <h4>Post-Registration Compliance</h4>
+        <p>We assist with county business permits, VAT registration, NHIF/NSSF setup, AGPO certification for youth/women/PWD businesses, and annual returns.</p>
+        <span class="reg-badge" style="background:#EBF5EB;color:var(--green);">Ongoing</span>
+      </div>
+      <div class="reg-step">
+        <div class="reg-step-num" style="background:#EBF3FC;color:var(--blue);">6</div>
+        <h4>Business Bank Account</h4>
+        <p>We guide you through opening a corporate bank account and recommend the right banking partner for your business type and transaction needs.</p>
+        <span class="reg-badge" style="background:#EBF3FC;color:var(--blue);">2–5 Days</span>
+      </div>
+    </div>
+
+    <div class="reg-cta-box">
+      <h3><i class="fa fa-certificate" style="margin-right:8px;"></i>Ready to Register Your Business?</h3>
+      <p>Let MTN Services handle the entire registration process. Get your Certificate of Incorporation in as little as 7 working days.</p>
+      <a href="https://wa.me/254111228442?text=Hello%20MTN%20Services%2C%20I%20would%20like%20to%20register%20my%20business%20in%20Kenya.%20Please%20guide%20me." class="btn-white" target="_blank">
+        <i class="fa-brands fa-whatsapp" style="margin-right:6px;color:#25D366;"></i>WhatsApp Us Now
+      </a>
+      <a href="#contact" class="btn-white">
+        <i class="fa fa-envelope" style="margin-right:6px;"></i>Send an Enquiry
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<section class="section clients-section" id="clients" style="padding:3rem 2rem;">
+  <div class="section-inner">
+    <div class="clients-header">
+      <div class="section-tag" style="justify-content:center;"><i class="fa fa-handshake" style="font-size:10px;color:var(--gold);"></i>&nbsp; Our Partners</div>
+      <h2 class="section-title">Businesses That <span style="color:var(--gold);">Trust</span> Us</h2>
+      <p class="section-sub">We are proud to power some of East Africa&rsquo;s most exciting travel and safari brands.</p>
+    </div>
+    <div id="partnersGrid" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:1.5rem;"></div>
+    <div class="partner-admin-bar" id="partnerAdminBar">
+      <button class="btn-partner-add" onclick="openPartnerModal()"><i class="fa fa-plus" style="font-size:10px;"></i> Add Partner</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── PARTNER MODAL ── -->
+<div class="partner-modal-overlay" id="partnerModalOverlay">
+  <div class="partner-modal">
+    <div class="pm-head">
+      <h3>Add Partner</h3>
+      <button class="pm-close" onclick="closePartnerModal()">×</button>
+    </div>
+    <div class="pm-body">
+      <div class="rm-form-group">
+        <label class="rm-label">Partner / Business Name <span style="color:#ef4444;">*</span></label>
+        <input type="text" id="pmName" class="rm-input" placeholder="e.g. Olokurto Tours & Safaris"/>
+      </div>
+      <div class="rm-form-group">
+        <label class="rm-label">Website URL <span style="color:#ef4444;">*</span></label>
+        <input type="url" id="pmUrl" class="rm-input" placeholder="https://example.com"/>
+      </div>
+      <div class="rm-form-group">
+        <label class="rm-label">Icon (Font Awesome class)</label>
+        <input type="text" id="pmIcon" class="rm-input" placeholder="fa fa-compass"/>
+        <div style="font-size:11px;color:#aaa;margin-top:3px;">e.g. fa fa-paw, fa fa-plane, fa fa-compass, fa fa-globe</div>
+      </div>
+      <div id="pmError" class="rm-error">Please fill in name and URL.</div>
+      <button class="rm-submit" onclick="savePartner()"><i class="fa fa-floppy-disk" style="margin-right:7px;"></i>Save Partner</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section class="section" id="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-tag"><i class="fa fa-building" style="font-size:10px;"></i> &nbsp;Who We Are</div>
+      <h2 class="section-title">Built on <span class="agold">Purpose</span>,<br>Driven by <span class="ar">Results</span></h2>
+      <p class="section-sub">Based in Upper Hill, Nairobi, MTN Services has been at the forefront of East Africa&rsquo;s digital economy &mdash; helping businesses at every stage harness the power of technology.</p>
+      <ul class="point-list">
+        <li><span class="point-icon" style="background:#EBF3FC;color:var(--blue);"><i class="fa fa-check" style="font-size:9px;"></i></span>Deep expertise in digital transformation for African markets</li>
+        <li><span class="point-icon" style="background:#EBF5EB;color:var(--green);"><i class="fa fa-check" style="font-size:9px;"></i></span>A team of engineers, designers, and data scientists</li>
+        <li><span class="point-icon" style="background:#FEF3C7;color:var(--gold-dark);"><i class="fa fa-check" style="font-size:9px;"></i></span>Agile delivery with measurable business outcomes</li>
+        <li><span class="point-icon" style="background:#FDEAEA;color:var(--red);"><i class="fa fa-check" style="font-size:9px;"></i></span>Long-term partnerships built on trust and transparency</li>
+      </ul>
+    </div>
+    <div class="about-boxes">
+      <div class="about-box" style="background:#FEF3C7;border-color:#F59E0B33;"><span class="about-box-num" style="color:var(--gold-dark);">500+</span><span class="about-box-label">Projects Done</span></div>
+      <div class="about-box" style="background:#EBF3FC;border-color:#1565C033;"><span class="about-box-num" style="color:var(--blue);">50+</span><span class="about-box-label">Team Members</span></div>
+      <div class="about-box" style="background:#EBF5EB;border-color:#2E7D3233;"><span class="about-box-num" style="color:var(--green);">12</span><span class="about-box-label">Industries</span></div>
+      <div class="about-box" style="background:#FDEAEA;border-color:#C6282833;"><span class="about-box-num" style="color:var(--red);">98%</span><span class="about-box-label">Client Satisfaction</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="section contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-tag"><i class="fa fa-envelope" style="font-size:10px;"></i> &nbsp;Get In Touch</div>
+      <h2 class="section-title">Let&rsquo;s Build<br><span class="ag">Something</span> Great</h2>
+      <p class="section-sub">Ready to take your business to the next level? Reach out and let&rsquo;s talk about what&rsquo;s possible.</p>
+      <div class="info-items">
+        <div class="info-item">
+          <div class="info-icon-wrap" style="background:#EBF3FC;color:var(--blue);"><i class="fa fa-map-marker-alt"></i></div>
+          <div><div class="info-lbl">Location</div><div class="info-text">Upper Hill, Nairobi, Kenya</div></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon-wrap" style="background:#EBF5EB;color:var(--green);"><i class="fa fa-phone"></i></div>
+          <div><div class="info-lbl">Phone / WhatsApp</div><div class="info-text">+254 111 228 442</div></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon-wrap" style="background:linear-gradient(135deg,#fd5949,#d6249f,#285AEB);color:#fff;"><i class="fa-brands fa-instagram"></i></div>
+          <div><div class="info-lbl">Instagram</div><div class="info-text"><a href="https://instagram.com/ti.li.ki.a" target="_blank" style="color:var(--gold-dark);text-decoration:none;font-weight:500;">@TI.LI.KI.A</a></div></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon-wrap" style="background:#FEF3C7;color:var(--gold-dark);"><i class="fa fa-eye"></i></div>
+          <div><div class="info-lbl">Visibility</div><div class="info-text">Serving Businesses Across East Africa</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row"><label>Your Name</label><input id="cf-name" type="text" placeholder="e.g. Jane Mwangi"></div>
+      <div class="form-row"><label>Email Address</label><input id="cf-email" type="email" placeholder="jane@company.co.ke"></div>
+      <div class="form-row"><label>Service Needed</label>
+        <select id="cf-service">
+          <option value="">— Select a service —</option>
+          <option>Software Development</option>
+          <option>Data Analytics</option>
+          <option>Digital Transformation</option>
+          <option>Innovation Design</option>
+          <option>Cybersecurity</option>
+          <option>Cloud Solutions</option>
+        </select>
+      </div>
+      <div class="form-row"><label>Your Message</label><textarea id="cf-message" placeholder="Tell us about your project..."></textarea></div>
+      <button class="form-submit" id="cf-submit" onclick="sendToWhatsApp()">
+        <i class="fa-brands fa-whatsapp" style="margin-right:7px;"></i>Send via WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── GOOGLE REVIEWS ── -->
+<section style="background:linear-gradient(160deg,#0a0800,#130e00);padding:3rem 2rem;border-top:1px solid rgba(245,158,11,0.1);">
+  <div style="max-width:700px;margin:0 auto;text-align:center;">
+    <div style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;"><i class="fa fa-star" style="font-size:10px;"></i> Reviews</div>
+    <h2 style="font-family:'Rajdhani',sans-serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:#fff;margin-bottom:.5rem;">What Our <span style="color:var(--gold);">Clients</span> Say</h2>
+    <p style="font-size:.9rem;color:rgba(255,255,255,.45);margin-bottom:2rem;">Find us on Google Maps and share your experience.</p>
+    <a href="https://maps.app.goo.gl/8AWqTGfajLcg6QaX8" target="_blank" rel="noopener noreferrer"
+       style="display:inline-flex;align-items:center;gap:12px;background:#fff;color:#111;border-radius:14px;padding:1rem 1.5rem;text-decoration:none;box-shadow:0 4px 24px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s;max-width:380px;width:100%;"
+       onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 32px rgba(0,0,0,.35)';"
+       onmouseout="this.style.transform='';this.style.boxShadow='0 4px 24px rgba(0,0,0,.25)';">
+      <svg width="40" height="40" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        <path fill="none" d="M0 0h48v48H0z"/>
+      </svg>
+      <div style="text-align:left;">
+        <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:2px;">MTN Services</div>
+        <div style="display:flex;align-items:center;gap:4px;margin-bottom:3px;">
+          <span style="color:#FBBC05;font-size:14px;">★★★★★</span>
+          <span style="font-size:12px;font-weight:600;color:#333;">5.0</span>
+        </div>
+        <div style="font-size:11.5px;color:#1a73e8;font-weight:500;">View on Google Maps &nbsp;›</div>
+      </div>
+    </a>
+    <div style="margin-top:1.5rem;">
+      <a href="https://maps.app.goo.gl/8AWqTGfajLcg6QaX8" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;border:none;border-radius:8px;padding:.7rem 1.5rem;font-size:.875rem;font-weight:600;text-decoration:none;letter-spacing:.3px;transition:opacity .2s;"
+         onmouseover="this.style.opacity='.88';" onmouseout="this.style.opacity='1';">
+        <i class="fa fa-star"></i> Leave us a Review
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">MTN <span>Services</span></div>
+  <div class="footer-social">
+    <a href="https://wa.me/254111228442" class="social-btn social-wa" target="_blank" title="WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a href="https://instagram.com/ti.li.ki.a" class="social-btn social-ig" target="_blank" title="Instagram @TI.LI.KI.A">
+      <i class="fa-brands fa-instagram"></i>
+    </a>
+  </div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#events">Events</a>
+    <a href="#sme">SME &amp; Startups</a>
+    <a href="#register">Register in Kenya</a>
+    <a href="#clients">Partners</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">Upper Hill, Nairobi, Kenya &nbsp;&bull;&nbsp; +254 111 228 442 &nbsp;&bull;&nbsp; &copy; 2026 MTN Services. All rights reserved.</div>
+</footer>
+
+<!-- ── FLOATING BUTTONS ── -->
+<div class="floating-buttons">
+  <a href="https://instagram.com/ti.li.ki.a" class="float-btn float-ig" target="_blank" title="Instagram">
+    <span class="float-tooltip"><i class="fa-brands fa-instagram" style="margin-right:5px;"></i>@TI.LI.KI.A</span>
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+  <a href="https://wa.me/254111228442?text=Hello%20MTN%20Services%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." class="float-btn float-wa" target="_blank" title="WhatsApp">
+    <span class="float-tooltip"><i class="fa-brands fa-whatsapp" style="margin-right:5px;"></i>Chat with us</span>
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</div>
+
+<script>
+/* ========================
+   EVENTS ENGINE
+======================== */
+const EV_KEY='mtn_events_v2';
+const DEFAULT_PRICE=1350;
+const ADM_PW='mtn@2026';
+let evAdminOn=false, posterB64='', editEvId=null;
+
+function loadEvData(){try{return JSON.parse(localStorage.getItem(EV_KEY))||[];}catch(e){return[];}}
+function saveEvData(d){localStorage.setItem(EV_KEY,JSON.stringify(d));}
+
+function getEvPrice(ev){
+  var p=parseInt(ev.price||DEFAULT_PRICE,10);
+  if(isNaN(p)||p<0)p=DEFAULT_PRICE;
+  return p;
+}
+function formatPrice(p){
+  return p===0?'Free':'Ksh '+Number(p).toLocaleString();
+}
+function getCountdown(ev){
+  if(!ev.date||!ev.time)return null;
+  var target=new Date(ev.date+'T'+ev.time).getTime();
+  var now=Date.now();
+  var diff=target-now;
+  if(diff<=0)return null; // already started/passed
+  var days=Math.floor(diff/(1000*60*60*24));
+  var hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  var mins=Math.floor((diff%(1000*60*60))/(1000*60));
+  var secs=Math.floor((diff%(1000*60))/1000);
+  return {days:days,hours:hours,mins:mins,secs:secs,diff:diff};
+}
+function evStatus(ev){
+  if(!ev.date||!ev.time)return 'open';
+  return Date.now()>new Date(ev.date+'T'+ev.time).getTime()+43200000?'expired':'open';
+}
+function evDateStr(ev){
+  return ev.date?new Date(ev.date+'T12:00').toLocaleDateString('en-KE',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'';
+}
+function evTime12(t){
+  if(!t)return'';
+  const parts=t.split(':').map(Number);
+  const h=parts[0],m=parts[1];
+  return (h%12||12)+':'+(m<10?'0':'')+m+' '+(h>=12?'PM':'AM');
+}
+function esc(s){
+  return s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):'';
+}
+function genTicket(){
+  return 'MTN-'+Math.random().toString(36).substring(2,8).toUpperCase()+Date.now().toString(36).slice(-3).toUpperCase();
+}
+
+/* ── TICKER ── */
+function buildEventsTicker(){
+  const evts=loadEvData().filter(function(e){return evStatus(e)==='open';});
+  const ticker=document.getElementById('eventsTicker');
+  const track=document.getElementById('eventsTickerTrack');
+  if(!evts.length){ticker.style.display='none';return;}
+  ticker.style.display='flex';
+  ticker.style.alignItems='center';
+  var html='';
+  evts.forEach(function(e){
+    html+='<span class="ev-tick-item" onclick="openRegModal(\''+e.id+'\')">';
+    html+='<span class="ev-tick-dot"></span>';
+    html+='<span class="ev-tick-title">'+esc(e.title)+'</span>';
+    html+='<span class="ev-tick-sep">&middot;</span>';
+    html+='<span class="ev-tick-date">'+evDateStr(e)+'</span>';
+    html+='<span class="ev-tick-sep">&middot;</span>';
+    html+='<span class="ev-tick-price">'+formatPrice(getEvPrice(e))+'</span>';
+    html+='</span><span class="ev-tick-divider">|</span>';
+  });
+  track.innerHTML=html+html;
+}
+
+/* ── EVENTS SECTION ── */
+function buildEventsSection(){
+  var grid=document.getElementById('pubEventsGrid');
+  if(!grid)return;
+  var evts=loadEvData().slice().sort(function(a,b){
+    return new Date(a.date+'T'+(a.time||'00:00'))-new Date(b.date+'T'+(b.time||'00:00'));
+  });
+  if(!evts.length){
+    grid.innerHTML='<div class="ev-empty-pub">No events scheduled yet. Check back soon.</div>';
+    return;
+  }
+  var tl={workshop:'Workshop',webinar:'Webinar',networking:'Networking',other:'Event'};
+  var html='';
+  evts.forEach(function(ev){
+    var exp=evStatus(ev)==='expired';
+    var seats=ev.registrations?ev.seats-ev.registrations.length:ev.seats;
+    var posterHtml=ev.poster
+      ?'<img class="ev-pub-poster" src="'+esc(ev.poster)+'" alt="'+esc(ev.title)+'"/>'
+      :'<div class="ev-pub-poster-ph"><svg width="30" height="30" fill="none" stroke="rgba(67,160,71,.3)" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>';
+    var metaDate='<div class="ev-pub-meta-row"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M5 1.5v3M11 1.5v3M2 7h12"/></svg>'+evDateStr(ev)+(ev.time?' &middot; '+evTime12(ev.time):'')+'</div>';
+    var metaLoc=ev.location?'<div class="ev-pub-meta-row"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16"><path d="M8 1.5C5.5 1.5 3.5 3.5 3.5 6c0 3.5 4.5 8.5 4.5 8.5s4.5-5 4.5-8.5c0-2.5-2-4.5-4.5-4.5z"/><circle cx="8" cy="6" r="1.5"/></svg>'+esc(ev.location)+'</div>':'';
+    var metaSeats=ev.seats?'<div class="ev-pub-meta-row"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16"><circle cx="6" cy="5" r="2.5"/><path d="M1 14s1-4 5-4 5 4 5 4"/><circle cx="12" cy="5" r="2"/><path d="M15 14s-.5-3-3-3.5"/></svg>'+seats+' of '+ev.seats+' spots left</div>':'';
+    var statusHtml=exp
+      ?'<span class="ev-pub-status-exp"><span class="ev-status-dot-x"></span>Event expired</span>'
+      :'<span class="ev-pub-status-open"><span class="ev-status-dot-g"></span>Open for booking</span>';
+    var evPrice=getEvPrice(ev);
+    var priceHtml=!exp?'<div class="ev-pub-price" style="margin-top:4px;font-size:11px;">'+formatPrice(evPrice)+'</div>':'';
+    // Build countdown
+    var cdHtml='';
+    if(!exp){
+      var cd=getCountdown(ev);
+      if(cd){
+        if(cd.days===0&&cd.hours===0&&cd.mins<60){
+          cdHtml='<div class="ev-countdown"><span class="cd-today">Event starting soon!</span></div>';
+        } else {
+          cdHtml='<div class="ev-countdown">';
+          if(cd.days>0)cdHtml+='<div class="cd-unit"><span class="cd-num">'+cd.days+'</span><span class="cd-lbl">Days</span></div><span class="cd-sep">:</span>';
+          cdHtml+='<div class="cd-unit"><span class="cd-num">'+(cd.hours<10?'0':'')+cd.hours+'</span><span class="cd-lbl">Hrs</span></div>';
+          cdHtml+='<span class="cd-sep">:</span>';
+          cdHtml+='<div class="cd-unit"><span class="cd-num">'+(cd.mins<10?'0':'')+cd.mins+'</span><span class="cd-lbl">Min</span></div>';
+          cdHtml+='<span class="cd-sep">:</span>';
+          cdHtml+='<div class="cd-unit"><span class="cd-num">'+(cd.secs<10?'0':'')+cd.secs+'</span><span class="cd-lbl">Sec</span></div>';
+          cdHtml+='</div>';
+        }
+      } else if(!exp){
+        cdHtml=''; // event is today/now
+      }
+    }
+    var editBtn=evAdminOn?'<button class="btn-ev-edit" onclick="openEditEventForm(\''+ev.id+'\')"><i class="fa fa-pen" style="font-size:10px;margin-right:4px;"></i>Edit</button>':'';
+    var regBtn=(!exp&&!evAdminOn)?'<button class="btn-ev-register" onclick="openRegModal(\''+ev.id+'\')">Register</button>':(!exp?'':'<span style="font-size:12px;color:rgba(255,255,255,.2);font-style:italic;">Closed</span>');
+    html+='<div class="ev-pub-card'+(exp?' expired-card':'')+'">'+posterHtml;
+    html+='<div class="ev-pub-body">';
+    html+='<div class="ev-pub-top"><h3 class="ev-pub-title">'+esc(ev.title)+'</h3>';
+    html+='<span class="ev-pub-badge pbd-'+(ev.type||'other')+'">'+(tl[ev.type]||'Event')+'</span></div>';
+    html+='<div class="ev-pub-meta">'+metaDate+metaLoc+metaSeats+'</div>';
+    html+=(ev.desc?'<p class="ev-pub-desc">'+esc(ev.desc)+'</p>':'');
+    html+='</div>';
+    html+='<div class="ev-pub-footer">';
+    html+='<div>'+statusHtml+priceHtml+cdHtml+'</div>';
+    html+='<div class="ev-pub-actions">';
+    html+='<button class="btn-ev-share" title="Share" onclick="openSharePopup(\''+ev.id+'\')"><i class="fa fa-share-nodes"></i></button>';
+    html+=editBtn+regBtn;
+    html+='</div></div></div>';
+  });
+  grid.innerHTML=html;
+}
+
+/* ── ADMIN ── */
+function openAdminLogin(){
+  var pw=document.getElementById('admPw');
+  var err=document.getElementById('admPwErr');
+  if(pw)pw.value='';
+  if(err)err.style.display='none';
+  document.getElementById('admOverlay').classList.add('open');
+  setTimeout(function(){if(pw)pw.focus();},200);
+}
+function closeAdminModal(){document.getElementById('admOverlay').classList.remove('open');}
+function toggleAdmPw(btn){
+  var inp=document.getElementById('admPw');
+  if(inp.type==='password'){inp.type='text';btn.innerHTML='<i class="fa fa-eye-slash"></i>';}
+  else{inp.type='password';btn.innerHTML='<i class="fa fa-eye"></i>';}
+}
+function doAdminLogin(){
+  var pw=document.getElementById('admPw').value;
+  if(pw===ADM_PW){
+    evAdminOn=true;
+    closeAdminModal();
+    var ctrl=document.getElementById('evAdminControls');
+    if(ctrl)ctrl.classList.add('visible');
+    var nb=document.getElementById('navManageBtn');
+    if(nb){nb.innerHTML='<i class="fa fa-chart-line" style="font-size:10px;margin-right:5px;"></i>Dashboard';nb.classList.add('admin-active');nb.onclick=function(){openDashboard();};}
+    buildEventsSection();
+    openDashboard();
+  } else {
+    var err=document.getElementById('admPwErr');
+    if(err)err.style.display='block';
+  }
+}
+function logoutAdmin(){
+  evAdminOn=false;
+  var ctrl=document.getElementById('evAdminControls');
+  if(ctrl)ctrl.classList.remove('visible');
+  var nb=document.getElementById('navManageBtn');
+  if(nb){nb.innerHTML='<i class="fa fa-lock" style="font-size:10px;margin-right:5px;"></i>Manage Events';nb.classList.remove('admin-active');nb.onclick=function(){openAdminLogin();};}
+  buildEventsSection();
+}
+document.getElementById('admOverlay').addEventListener('click',function(e){if(e.target===document.getElementById('admOverlay'))closeAdminModal();});
+document.getElementById('admPw').addEventListener('keydown',function(e){if(e.key==='Enter')doAdminLogin();});
+
+/* ── EVENT FORM ── */
+function openAddEventForm(){
+  editEvId=null;posterB64='';
+  document.getElementById('evFormHeading').textContent='Add New Event';
+  ['evFTitle','evFSeats','evFDate','evFTime','evFLocation','evFDesc','evFPrice'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('evFType').value='';
+  clearPosterUI();
+  document.getElementById('evFDeleteBtn').style.display='none';
+  document.getElementById('evFError').style.display='none';
+  document.getElementById('evFormOverlay').classList.add('open');
+}
+function openEditEventForm(id){
+  var ev=loadEvData().find(function(e){return e.id===id;});
+  if(!ev)return;
+  editEvId=id;posterB64=ev.poster||'';
+  document.getElementById('evFormHeading').textContent='Edit Event';
+  document.getElementById('evFTitle').value=ev.title||'';
+  document.getElementById('evFType').value=ev.type||'';
+  document.getElementById('evFSeats').value=ev.seats||'';
+  document.getElementById('evFDate').value=ev.date||'';
+  document.getElementById('evFTime').value=ev.time||'';
+  document.getElementById('evFLocation').value=ev.location||'';
+  document.getElementById('evFDesc').value=ev.desc||'';
+  document.getElementById('evFPrice').value=ev.price||DEFAULT_PRICE;
+  if(ev.poster){
+    document.getElementById('posterPreviewImg').src=ev.poster;
+    document.getElementById('posterPreviewImg').style.display='block';
+    document.getElementById('posterDropInner').style.display='none';
+    document.getElementById('posterRemoveBtn').style.display='block';
+  } else {
+    clearPosterUI();
+  }
+  document.getElementById('evFDeleteBtn').style.display='block';
+  document.getElementById('evFError').style.display='none';
+  document.getElementById('evFormOverlay').classList.add('open');
+}
+function closeEvForm(){document.getElementById('evFormOverlay').classList.remove('open');}
+document.getElementById('evFormOverlay').addEventListener('click',function(e){if(e.target===document.getElementById('evFormOverlay'))closeEvForm();});
+function handlePosterFile(e){
+  var file=e.target.files[0];if(!file)return;
+  var r=new FileReader();
+  r.onload=function(ev){
+    posterB64=ev.target.result;
+    document.getElementById('posterPreviewImg').src=posterB64;
+    document.getElementById('posterPreviewImg').style.display='block';
+    document.getElementById('posterDropInner').style.display='none';
+    document.getElementById('posterRemoveBtn').style.display='block';
+  };
+  r.readAsDataURL(file);
+}
+function clearPoster(e){if(e){e.stopPropagation();e.preventDefault();}posterB64='';clearPosterUI();document.getElementById('posterFileInput').value='';}
+function clearPosterUI(){
+  document.getElementById('posterPreviewImg').style.display='none';
+  document.getElementById('posterDropInner').style.display='block';
+  document.getElementById('posterRemoveBtn').style.display='none';
+}
+function saveEventForm(){
+  var title=document.getElementById('evFTitle').value.trim();
+  var type=document.getElementById('evFType').value;
+  var seats=parseInt(document.getElementById('evFSeats').value);
+  var date=document.getElementById('evFDate').value;
+  var time=document.getElementById('evFTime').value;
+  var location=document.getElementById('evFLocation').value.trim();
+  var desc=document.getElementById('evFDesc').value.trim();
+  var price=parseInt(document.getElementById('evFPrice').value)||DEFAULT_PRICE;
+  if(!title||!type||!seats||!date||!time||!location){document.getElementById('evFError').style.display='block';return;}
+  document.getElementById('evFError').style.display='none';
+  var evts=loadEvData();
+  if(editEvId){
+    var idx=evts.findIndex(function(e){return e.id===editEvId;});
+    if(idx>-1)evts[idx]=Object.assign({},evts[idx],{title:title,type:type,seats:seats,date:date,time:time,location:location,desc:desc,poster:posterB64,price:price});
+  } else {
+    evts.push({id:'ev_'+Date.now(),title:title,type:type,seats:seats,date:date,time:time,location:location,desc:desc,poster:posterB64,price:price,registrations:[]});
+  }
+  saveEvData(evts);closeEvForm();buildEventsSection();buildEventsTicker();
+}
+function deleteEventForm(){
+  if(!confirm('Delete this event? Cannot be undone.'))return;
+  saveEvData(loadEvData().filter(function(e){return e.id!==editEvId;}));
+  closeEvForm();buildEventsSection();buildEventsTicker();
+}
+
+/* ── POSTER GENERATOR ── */
+function switchPosterTab(tab){
+  ['upload','generate','review'].forEach(function(t){
+    var el=document.getElementById('posterTab'+t.charAt(0).toUpperCase()+t.slice(1));
+    if(el)el.style.display=(t===tab)?'block':'none';
+    var btn=document.getElementById('ptab'+t.charAt(0).toUpperCase()+t.slice(1));
+    if(btn)btn.classList.toggle('active',t===tab);
+  });
+}
+function generateCanvasPoster(){
+  var title=document.getElementById('evFTitle').value.trim()||'MTN Services Event';
+  var desc=document.getElementById('evFDesc').value.trim()||'';
+  var date=document.getElementById('evFDate').value;
+  var time=document.getElementById('evFTime').value;
+  var location=document.getElementById('evFLocation').value.trim()||'Upper Hill, Nairobi';
+  var type=document.getElementById('evFType').value||'event';
+  var theme=document.getElementById('posterTheme').value||'gold';
+  var themes={
+    gold:{bg:'#0a0800',bg2:'#1a1200',accent:'#F59E0B',accent2:'#B45309',text:'#ffffff',sub:'rgba(255,255,255,.6)'},
+    green:{bg:'#030b03',bg2:'#071407',accent:'#43A047',accent2:'#1B5E20',text:'#ffffff',sub:'rgba(255,255,255,.6)'},
+    blue:{bg:'#f0f6ff',bg2:'#e3edf9',accent:'#1565C0',accent2:'#0D47A1',text:'#111111',sub:'rgba(0,0,0,.55)'},
+    red:{bg:'#0d0000',bg2:'#1a0000',accent:'#E53935',accent2:'#B71C1C',text:'#ffffff',sub:'rgba(255,255,255,.6)'}
+  };
+  var t=themes[theme]||themes.gold;
+  var tl={workshop:'Workshop',webinar:'Webinar',networking:'Networking',other:'Event'};
+  var canvas=document.getElementById('posterCanvas');
+  var W=1200,H=675;
+  canvas.width=W;canvas.height=H;canvas.style.display='block';
+  var ctx=canvas.getContext('2d');
+  var grad=ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,t.bg);grad.addColorStop(1,t.bg2);
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  var barGrad=ctx.createLinearGradient(0,0,W,0);
+  barGrad.addColorStop(0,t.accent);barGrad.addColorStop(1,t.accent2);
+  ctx.fillStyle=barGrad;ctx.fillRect(0,0,W,8);
+  var lx=60,ly=50,ls=52;
+  var lgGrad=ctx.createLinearGradient(lx,ly,lx+ls,ly+ls);
+  lgGrad.addColorStop(0,t.accent);lgGrad.addColorStop(1,t.accent2);
+  ctx.fillStyle=lgGrad;
+  ctx.beginPath();ctx.moveTo(lx+10,ly);ctx.lineTo(lx+ls-10,ly);ctx.arcTo(lx+ls,ly,lx+ls,ly+10,10);ctx.lineTo(lx+ls,ly+ls-10);ctx.arcTo(lx+ls,ly+ls,lx+ls-10,ly+ls,10);ctx.lineTo(lx+10,ly+ls);ctx.arcTo(lx,ly+ls,lx,ly+ls-10,10);ctx.lineTo(lx,ly+10);ctx.arcTo(lx,ly,lx+10,ly,10);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#ffffff';ctx.font='bold 26px sans-serif';ctx.textAlign='center';
+  ctx.fillText('M',lx+ls/2,ly+ls*0.68);
+  ctx.textAlign='left';ctx.fillStyle=t.text;ctx.font='700 22px sans-serif';ctx.fillText('MTN',lx+ls+12,ly+20);
+  ctx.fillStyle=t.accent;ctx.fillText('Services',lx+ls+58,ly+20);
+  ctx.fillStyle=t.sub;ctx.font='400 13px sans-serif';ctx.fillText('Upper Hill, Nairobi',lx+ls+12,ly+38);
+  var typeText=(tl[type]||'Event').toUpperCase();
+  ctx.font='600 14px sans-serif';
+  var tw=ctx.measureText(typeText).width;
+  ctx.fillStyle=t.accent+'33';ctx.fillRect(60,H*0.3,tw+24,32);
+  ctx.strokeStyle=t.accent+'66';ctx.lineWidth=1;ctx.strokeRect(60,H*0.3,tw+24,32);
+  ctx.fillStyle=t.accent;ctx.fillText(typeText,72,H*0.3+22);
+  ctx.fillStyle=t.text;
+  var fs=title.length>50?36:title.length>30?44:52;
+  ctx.font='700 '+fs+'px sans-serif';
+  var words=title.split(' '),curLine='',ty=H*0.3+60;
+  words.forEach(function(w){
+    var test=curLine?curLine+' '+w:w;
+    if(ctx.measureText(test).width>W-120&&curLine){ctx.fillText(curLine,60,ty);ty+=fs*1.15;curLine=w;}
+    else curLine=test;
+  });
+  if(curLine)ctx.fillText(curLine,60,ty);
+  if(desc){
+    ctx.fillStyle=t.sub;ctx.font='400 20px sans-serif';ty+=40;
+    var dw=desc.split(' ');var dl='';var dc=0;
+    dw.forEach(function(w){
+      var dt=dl?dl+' '+w:w;
+      if(ctx.measureText(dt).width>W-140&&dl&&dc<2){ctx.fillText(dl,60,ty);ty+=28;dl=w;dc++;}
+      else dl=dt;
+    });
+    if(dl&&dc<2)ctx.fillText(dl,60,ty);
+  }
+  var barY=H-90;
+  ctx.fillStyle='rgba(255,255,255,0.04)';ctx.fillRect(0,barY,W,90);
+  ctx.strokeStyle='rgba(255,255,255,0.08)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,barY);ctx.lineTo(W,barY);ctx.stroke();
+  ctx.fillStyle=t.sub;ctx.font='500 15px sans-serif';
+  var cx=60;
+  var chips=[];
+  if(date)chips.push('Date: '+new Date(date+'T12:00').toLocaleDateString('en-KE',{weekday:'short',day:'numeric',month:'short',year:'numeric'}));
+  if(time){var tp=time.split(':').map(Number);chips.push('Time: '+(tp[0]%12||12)+':'+(tp[1]<10?'0':'')+tp[1]+' '+(tp[0]>=12?'PM':'AM'));}
+  if(location)chips.push('Venue: '+location);
+  chips.forEach(function(chip){ctx.fillText(chip,cx,barY+52);cx+=ctx.measureText(chip).width+40;});
+  ctx.font='700 18px sans-serif';
+  var priceW=ctx.measureText('Ksh 1,350').width+24;
+  ctx.fillStyle=t.accent+'33';ctx.fillRect(W-priceW-30,barY+28,priceW,36);
+  ctx.strokeStyle=t.accent+'66';ctx.strokeRect(W-priceW-30,barY+28,priceW,36);
+  ctx.fillStyle=t.accent;ctx.textAlign='center';ctx.fillText('Ksh 1,350',W-priceW/2-30,barY+52);
+  ctx.textAlign='left';
+  var acts=document.getElementById('genPosterActions');
+  if(acts)acts.style.display='flex';
+  var ptabR=document.getElementById('ptabReview');
+  if(ptabR)ptabR.style.display='inline-flex';
+}
+function usePosterFromCanvas(){
+  var canvas=document.getElementById('posterCanvas');
+  posterB64=canvas.toDataURL('image/png');
+  document.getElementById('posterReviewImg').src=posterB64;
+  document.getElementById('posterPreviewImg').src=posterB64;
+  document.getElementById('posterPreviewImg').style.display='block';
+  document.getElementById('posterDropInner').style.display='none';
+  document.getElementById('posterRemoveBtn').style.display='block';
+  switchPosterTab('review');
+}
+
+/* ── SHARE ── */
+var shareEvId=null;
+function openSharePopup(id){
+  shareEvId=id;
+  var ev=loadEvData().find(function(e){return e.id===id;});
+  if(!ev)return;
+  document.getElementById('shareEventTitle').textContent=ev.title;
+  var meta=[evDateStr(ev),ev.location].filter(Boolean).join(' - ')+' - '+EV_PRICE;
+  document.getElementById('shareEventMeta').textContent=meta;
+  document.getElementById('shareLinkInput').value=window.location.origin+window.location.pathname+'#events';
+  document.getElementById('sharePopup').classList.add('open');
+}
+function closeSharePopup(){document.getElementById('sharePopup').classList.remove('open');}
+function shareVia(p){
+  var ev=loadEvData().find(function(e){return e.id===shareEvId;});
+  if(!ev)return;
+  var text='"'+ev.title+'" - '+evDateStr(ev)+' - '+EV_PRICE+'. MTN Services Nairobi.';
+  var link=window.location.origin+window.location.pathname+'#events';
+  var urls={
+    whatsapp:'https://wa.me/?text='+encodeURIComponent(text+'\n'+link),
+    twitter:'https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(link),
+    facebook:'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(link)+'&quote='+encodeURIComponent(text),
+    linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(link)
+  };
+  window.open(urls[p],'_blank');
+}
+function exportEventPage(){
+  var ev=loadEvData().find(function(e){return e.id===shareEvId;});
+  if(!ev)return;
+  var tl={workshop:'Workshop',webinar:'Webinar',networking:'Networking',other:'Event'};
+  var posterHtml=ev.poster?'<img src="'+ev.poster+'" style="width:100%;max-height:380px;object-fit:cover;border-radius:12px;display:block;margin-bottom:1.75rem;" alt="'+esc(ev.title)+'">' :'';
+  var dateStr=evDateStr(ev);
+  var statusOpen=evStatus(ev)==='open';
+  var seatsLeft=ev.registrations?ev.seats-ev.registrations.length:ev.seats;
+  var waText=encodeURIComponent('Hello MTN Services! I want to register for: '+ev.title+' on '+dateStr+'. Please guide me.');
+  var regUrl='https://mtnservices.onrender.com#events';
+  var pageHtml='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>'+esc(ev.title)+' - MTN Services</title><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Inter,sans-serif;background:#0a0800;color:#fff;}.nav{background:rgba(10,8,0,.96);padding:.9rem 1.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(245,158,11,.15);position:sticky;top:0;z-index:10;}.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;}.nav-mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#F59E0B,#B45309);display:flex;align-items:center;justify-content:center;font-family:Rajdhani,sans-serif;font-weight:700;color:#fff;font-size:14px;}.nav-txt{font-family:Rajdhani,sans-serif;font-weight:700;color:#fff;font-size:15px;}.nav-txt span{color:#F59E0B;}.back-a{font-size:12px;color:rgba(255,255,255,.4);text-decoration:none;}.wrap{max-width:680px;margin:0 auto;padding:2rem 1.5rem 4rem;}.badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding:3px 12px;border-radius:99px;background:rgba(245,158,11,.15);color:#F59E0B;margin-bottom:.75rem;}.ev-title{font-family:Rajdhani,sans-serif;font-size:clamp(1.7rem,5vw,2.4rem);font-weight:700;line-height:1.15;margin-bottom:1.25rem;}.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.5rem;}.meta-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:.75rem 1rem;}.meta-label{font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}.meta-val{font-size:13.5px;color:#fff;font-weight:500;}.desc-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:1.25rem;}.desc-label{font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.5rem;}.desc-text{font-size:.875rem;color:rgba(255,255,255,.6);line-height:1.65;}.status-bar{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:.75rem 1rem;margin-bottom:1.25rem;}.status-open{font-size:12px;font-weight:600;color:#43A047;}.status-exp{font-size:12px;color:rgba(255,255,255,.3);}.reg-btn{display:block;width:100%;padding:.9rem;background:linear-gradient(135deg,#2E7D32,#43A047);color:#fff;border:none;border-radius:8px;font-family:Rajdhani,sans-serif;font-size:1.05rem;font-weight:700;text-align:center;text-decoration:none;margin-bottom:.75rem;}.wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:.75rem;background:#25D366;color:#fff;border:none;border-radius:8px;font-family:Inter,sans-serif;font-size:.9rem;font-weight:600;text-decoration:none;margin-bottom:1.5rem;}.pay-box{background:rgba(67,160,71,.05);border:1px solid rgba(67,160,71,.15);border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:1.25rem;}.pay-title{font-family:Rajdhani,sans-serif;font-size:.9rem;font-weight:700;color:#43A047;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem;}.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;}.pay-item{background:rgba(255,255,255,.04);border-radius:7px;padding:.65rem .9rem;}.pay-lbl{font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px;}.pay-val{font-family:Rajdhani,sans-serif;font-size:1.2rem;font-weight:700;}.org-bar{display:flex;align-items:center;gap:10px;padding:1rem;background:rgba(245,158,11,.04);border:1px solid rgba(245,158,11,.1);border-radius:10px;}.org-mark{width:36px;height:36px;border-radius:7px;background:linear-gradient(135deg,#F59E0B,#B45309);display:flex;align-items:center;justify-content:center;font-family:Rajdhani,sans-serif;font-weight:700;color:#fff;flex-shrink:0;}.org-lbl{font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;}.org-name{font-family:Rajdhani,sans-serif;font-size:.9rem;font-weight:700;color:#fff;}@media(max-width:480px){.meta-grid,.pay-grid{grid-template-columns:1fr;}}</style></head><body>';
+  pageHtml+='<div class="nav"><a class="nav-logo" href="https://mtnservices.onrender.com"><div class="nav-mark">M</div><div class="nav-txt">MTN <span>Services</span></div></a><a class="back-a" href="https://mtnservices.onrender.com#events">All Events</a></div>';
+  pageHtml+='<div class="wrap">'+posterHtml;
+  pageHtml+='<span class="badge">'+(tl[ev.type]||'Event')+'</span>';
+  pageHtml+='<h1 class="ev-title">'+esc(ev.title)+'</h1>';
+  pageHtml+='<div class="meta-grid">';
+  pageHtml+='<div class="meta-item"><div class="meta-label">Date</div><div class="meta-val">'+dateStr+'</div></div>';
+  pageHtml+='<div class="meta-item"><div class="meta-label">Time</div><div class="meta-val">'+(evTime12(ev.time)||'TBA')+'</div></div>';
+  pageHtml+='<div class="meta-item" style="grid-column:1/-1;"><div class="meta-label">Location</div><div class="meta-val">'+(esc(ev.location)||'TBA')+'</div></div>';
+  pageHtml+='</div>';
+  if(ev.desc)pageHtml+='<div class="desc-box"><div class="desc-label">About this event</div><div class="desc-text">'+esc(ev.desc)+'</div></div>';
+  pageHtml+='<div class="status-bar">';
+  pageHtml+=statusOpen?'<span class="status-open">Open for booking</span>':'<span class="status-exp">Registration closed</span>';
+  if(ev.seats)pageHtml+='<span style="font-size:12px;color:rgba(255,255,255,.4);"><strong style="color:#fff;">'+seatsLeft+'</strong> of '+ev.seats+' spots left</span>';
+  pageHtml+='</div>';
+  pageHtml+=statusOpen?'<a class="reg-btn" href="'+regUrl+'">Register on MTN Services</a>':'<div class="reg-btn" style="opacity:.4;cursor:not-allowed;">Registration Closed</div>';
+  pageHtml+='<a class="wa-btn" href="https://wa.me/254111228442?text='+waText+'"><i class="fa-brands fa-whatsapp"></i> Enquire on WhatsApp</a>';
+  pageHtml+='<div class="pay-box"><div class="pay-title">Pay via M-Pesa</div><div class="pay-grid">';
+  pageHtml+='<div class="pay-item"><div class="pay-lbl">Paybill</div><div class="pay-val">522533</div></div>';
+  pageHtml+='<div class="pay-item"><div class="pay-lbl">Account No</div><div class="pay-val">7974000</div></div>';
+  pageHtml+='<div class="pay-item" style="grid-column:1/-1;"><div class="pay-lbl">Amount</div><div class="pay-val" style="color:#43A047;">Ksh 1,350</div></div>';
+  pageHtml+='</div></div>';
+  pageHtml+='<div class="org-bar"><div class="org-mark">M</div><div><div class="org-lbl">Organised by</div><div class="org-name">MTN Services - Upper Hill, Nairobi</div></div></div>';
+  pageHtml+='</div></body></html>';
+  var safe=(ev.title||'event').replace(/[^a-z0-9]/gi,'_').toLowerCase();
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([pageHtml],{type:'text/html'}));
+  a.download='MTN_Event_'+safe+'.html';a.click();
+  var btn=document.getElementById('exportEvBtn');
+  if(btn){btn.textContent='Downloaded!';btn.style.background='#2E7D32';setTimeout(function(){btn.textContent='Export Event Page';btn.style.background='';},2500);}
+}
+function copyShareLink(){
+  navigator.clipboard.writeText(document.getElementById('shareLinkInput').value).then(function(){
+    var b=document.getElementById('copyLinkBtn');
+    b.textContent='Copied!';b.style.background='#2E7D32';
+    setTimeout(function(){b.textContent='Copy link';b.style.background='';},2000);
+  });
+}
+document.getElementById('sharePopup').addEventListener('click',function(e){if(e.target===document.getElementById('sharePopup'))closeSharePopup();});
+
+/* ── REGISTRATION 3-STEP ── */
+var regModalEvId=null, regStep=1;
+function setRegStep(n){
+  regStep=n;
+  [1,2,3].forEach(function(i){
+    var el=document.getElementById('rmStep'+i);
+    if(el)el.style.display=(i===n)?'block':'none';
+    var si=document.getElementById('rsi'+i);
+    if(si){si.classList.toggle('active',i===n);si.classList.toggle('done',i<n);}
+  });
+  var headings={1:'Reserve Your Spot',2:'Complete Payment',3:'Your Ticket'};
+  var hEl=document.getElementById('regModalHeading');
+  if(hEl)hEl.textContent=headings[n];
+}
+function openRegModal(id){
+  var ev=loadEvData().find(function(e){return e.id===id;});
+  if(!ev||evStatus(ev)==='expired')return;
+  regModalEvId=id;
+  document.getElementById('rmEventTitle').textContent=ev.title;
+  var evP=getEvPrice(ev);
+  var evPStr=formatPrice(evP);
+  document.getElementById('rmEventMeta').textContent=[evDateStr(ev),evTime12(ev.time),ev.location].filter(Boolean).join(' - ')+' - '+evPStr;
+  var pad=document.getElementById('payAmountDisplay');
+  if(pad)pad.textContent=evPStr;
+  var pas=document.getElementById('payAmountStep');
+  if(pas)pas.textContent=evPStr;
+  var crb=document.getElementById('confirmRegBtn');
+  if(crb)crb.innerHTML='<i class="fa fa-check-circle" style="margin-right:7px;"></i>Confirm Registration - '+evPStr;
+  ['rmFname','rmLname','rmEmail','rmPhone','rmBiz','rmNote','rmMpesaCode'].forEach(function(i){var el=document.getElementById(i);if(el)el.value='';});
+  document.getElementById('rmRole').value='';
+  document.getElementById('rmError').style.display='none';
+  document.getElementById('rmPayError').style.display='none';
+  setRegStep(1);
+  document.getElementById('regModalOverlay').classList.add('open');
+}
+function closeRegModal(){document.getElementById('regModalOverlay').classList.remove('open');}
+document.getElementById('regModalOverlay').addEventListener('click',function(e){if(e.target===document.getElementById('regModalOverlay'))closeRegModal();});
+function goToPayment(){
+  var fname=document.getElementById('rmFname').value.trim();
+  var lname=document.getElementById('rmLname').value.trim();
+  var email=document.getElementById('rmEmail').value.trim();
+  var phone=document.getElementById('rmPhone').value.trim();
+  var biz=document.getElementById('rmBiz').value.trim();
+  var role=document.getElementById('rmRole').value;
+  if(!fname||!lname||!email||!phone||!biz||!role){document.getElementById('rmError').style.display='block';return;}
+  document.getElementById('rmError').style.display='none';
+  setRegStep(2);
+}
+function backToDetails(){setRegStep(1);}
+function copyPayDetail(val,btn){
+  navigator.clipboard.writeText(val).then(function(){
+    btn.innerHTML='<i class="fa fa-check"></i>';btn.style.color='var(--green)';
+    setTimeout(function(){btn.innerHTML='<i class="fa fa-copy"></i>';btn.style.color='';},1800);
+  });
+}
+function confirmPayment(){
+  var code=document.getElementById('rmMpesaCode').value.trim();
+  if(code.length<6){document.getElementById('rmPayError').style.display='block';return;}
+  document.getElementById('rmPayError').style.display='none';
+  var fname=document.getElementById('rmFname').value.trim();
+  var lname=document.getElementById('rmLname').value.trim();
+  var email=document.getElementById('rmEmail').value.trim();
+  var phone=document.getElementById('rmPhone').value.trim();
+  var biz=document.getElementById('rmBiz').value.trim();
+  var role=document.getElementById('rmRole').value;
+  var note=document.getElementById('rmNote').value.trim();
+  var ticketNo=genTicket();
+  var evts=loadEvData();
+  var idx=evts.findIndex(function(e){return e.id===regModalEvId;});
+  if(idx>-1){
+    if(!evts[idx].registrations)evts[idx].registrations=[];
+    evts[idx].registrations.push({fname:fname,lname:lname,email:email,phone:phone,biz:biz,role:role,note:note,mpesa:code,ticket:ticketNo,ts:Date.now()});
+    saveEvData(evts);
+  }
+  var ev=evts[idx]||{};
+  var ticketPrice=formatPrice(getEvPrice(ev));
+  buildTicket(ev,fname,lname,biz,phone,code,ticketNo,ticketPrice);
+  setRegStep(3);
+  buildEventsSection();
+  buildEventsTicker();
+}
+function buildTicket(ev,fname,lname,biz,phone,mpesa,ticketNo,ticketPrice){
+  var tl={workshop:'Workshop',webinar:'Webinar',networking:'Networking',other:'Event'};
+  document.getElementById('tkType').textContent=tl[ev.type]||'Event';
+  document.getElementById('tkEventName').textContent=ev.title||'';
+  document.getElementById('tkDate').textContent=[evDateStr(ev),evTime12(ev.time)].filter(Boolean).join(' - ');
+  document.getElementById('tkLocation').textContent=ev.location||'';
+  document.getElementById('tkName').textContent=fname+' '+lname;
+  document.getElementById('tkOrg').textContent=biz;
+  document.getElementById('tkMpesa').textContent=mpesa;
+  document.getElementById('tkNumber').textContent=ticketNo;
+  var tpd=document.getElementById('ticketPriceDisplay');
+  if(tpd)tpd.innerHTML=(ticketPrice||'Ksh 1,350')+' <span style="color:#43A047;font-size:10px;font-weight:400;">PAID</span>';
+  var qw=document.getElementById('tkQrCode');qw.innerHTML='';
+  try{
+    new QRCode(qw,{text:JSON.stringify({ticket:ticketNo,name:fname+' '+lname,event:ev.title,mpesa:mpesa}),width:90,height:90,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  }catch(qe){
+    qw.innerHTML='<div style="width:90px;height:90px;background:#eee;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#999;">'+ticketNo+'</div>';
+  }
+  var waMsg='Hello MTN Services!\nRegistered for: '+ev.title+'\nName: '+fname+' '+lname+'\nPhone: '+phone+'\nM-Pesa: '+mpesa+'\nTicket: '+ticketNo;
+  document.getElementById('rmWaBtn').href='https://wa.me/254111228442?text='+encodeURIComponent(waMsg);
+}
+function downloadTicket(){
+  var wrap=document.getElementById('ticketWrap');
+  var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>MTN Ticket</title><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"><style>body{margin:0;padding:24px;background:#f0f0f0;font-family:Inter,sans-serif;}</style></head><body>'+wrap.outerHTML+'</body></html>';
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  a.download='MTN_Ticket_'+document.getElementById('tkNumber').textContent+'.html';
+  a.click();
+}
+
+/* ── SEED & INIT ── */
+function seedEvents(){
+  if(loadEvData().length)return;
+  saveEvData([
+    {id:'ev_d1',title:'Cybersecurity Essentials for Kenyan SMEs',type:'webinar',seats:200,date:'2026-07-03',time:'18:00',location:'Online - Zoom',desc:'Protecting data and staying compliant with the Data Protection Act 2019.',poster:'',price:1350,registrations:[]},
+    {id:'ev_d2',title:'East Africa Founders & Funders Mixer',type:'networking',seats:60,date:'2026-06-06',time:'17:30',location:'In-person - Upper Hill, Nairobi',desc:'Curated networking between founders and our investor network.',poster:'',price:1350,registrations:[]},
+    {id:'ev_d3',title:'Build a Pitch Deck That Wins Investors',type:'workshop',seats:15,date:'2026-06-14',time:'10:00',location:'In-person - Upper Hill, Nairobi',desc:'A full-day workshop with live feedback on your draft deck.',poster:'',price:1350,registrations:[]}
+  ]);
+}
+seedEvents();
+buildEventsTicker();
+buildEventsSection();
+setInterval(function(){buildEventsTicker();buildEventsSection();},60000);
+// Live countdown: rebuild section every 100ms for smooth ticking seconds
+setInterval(function(){
+  var hasOpen=loadEvData().some(function(e){return evStatus(e)==='open';});
+  if(hasOpen){
+    var grid=document.getElementById('pubEventsGrid');
+    if(grid){
+      // Refresh countdown numbers every 100ms for smooth ticking effect
+      loadEvData().forEach(function(ev){
+        if(evStatus(ev)==='open'){
+          var cd=getCountdown(ev);
+          if(cd){
+            var cdEl=document.getElementById('cd-'+ev.id);
+            if(cdEl){
+              cdEl.innerHTML=buildCdInner(cd);
+            }
+          }
+        }
+      });
+    }
+  }
+},100);
+function buildCdInner(cd){
+  if(cd.days===0&&cd.hours===0&&cd.mins<60){
+    return '<span class="cd-today">Event starting soon!</span>';
+  }
+  var h='';
+  if(cd.days>0)h+='<div class="cd-unit"><span class="cd-num">'+cd.days+'</span><span class="cd-lbl">Days</span></div><span class="cd-sep">:</span>';
+  h+='<div class="cd-unit"><span class="cd-num">'+(cd.hours<10?'0':'')+cd.hours+'</span><span class="cd-lbl">Hrs</span></div>';
+  h+='<span class="cd-sep">:</span>';
+  h+='<div class="cd-unit"><span class="cd-num">'+(cd.mins<10?'0':'')+cd.mins+'</span><span class="cd-lbl">Min</span></div>';
+  h+='<span class="cd-sep">:</span>';
+  h+='<div class="cd-unit"><span class="cd-num">'+(cd.secs<10?'0':'')+cd.secs+'</span><span class="cd-lbl">Sec</span></div>';
+  return h;
+}
+
+/* ═══════════════════════════════════════════
+   ANALYTICS ENGINE
+   ═══════════════════════════════════════════ */
+(function(){
+  var AK='mtn_analytics_v1';
+  var SESSION_KEY='mtn_session_v1';
+
+  /* ── helpers ── */
+  function loadAnal(){try{return JSON.parse(localStorage.getItem(AK))||{sessions:[]};}catch(e){return{sessions:[]};}};
+  function saveAnal(d){try{localStorage.setItem(AK,JSON.stringify(d));}catch(e){}}
+  function today(){return new Date().toISOString().slice(0,10);}
+  function getNow(){return Date.now();}
+  function ua(){var u=navigator.userAgent;if(/Mobi|Android/i.test(u))return'Mobile';if(/Tablet|iPad/i.test(u))return'Tablet';return'Desktop';}
+
+  /* ── session init ── */
+  var sessId=sessionStorage.getItem(SESSION_KEY);
+  if(!sessId){
+    sessId='s'+Math.random().toString(36).slice(2,9)+Date.now().toString(36);
+    sessionStorage.setItem(SESSION_KEY,sessId);
+    var d=loadAnal();
+    d.sessions=d.sessions||[];
+    d.sessions.push({
+      id:sessId,
+      date:today(),
+      ts:getNow(),
+      device:ua(),
+      scrollPct:0,
+      duration:0,
+      services:{}
+    });
+    saveAnal(d);
+  }
+
+  /* ── scroll tracking ── */
+  var maxScroll=0;
+  function updateScroll(){
+    var scrolled=window.scrollY+window.innerHeight;
+    var total=document.documentElement.scrollHeight;
+    var pct=Math.round((scrolled/total)*100);
+    if(pct>maxScroll){
+      maxScroll=pct;
+      var d=loadAnal();
+      var s=d.sessions.find(function(x){return x.id===sessId;});
+      if(s){s.scrollPct=maxScroll;saveAnal(d);}
+    }
+  }
+  window.addEventListener('scroll',updateScroll,{passive:true});
+
+  /* ── duration tracking ── */
+  var startTime=getNow();
+  function saveDuration(){
+    var d=loadAnal();
+    var s=d.sessions.find(function(x){return x.id===sessId;});
+    if(s){s.duration=Math.round((getNow()-startTime)/1000);saveAnal(d);}
+  }
+  setInterval(saveDuration,10000);
+  window.addEventListener('beforeunload',saveDuration);
+
+  /* ── service interaction tracking ── */
+  window.trackServiceClick=function(name){
+    var d=loadAnal();
+    var s=d.sessions.find(function(x){return x.id===sessId;});
+    if(s){s.services=s.services||{};s.services[name]=(s.services[name]||0)+1;saveAnal(d);}
+  };
+
+  document.addEventListener('DOMContentLoaded',function(){
+    /* attach click trackers to service cards */
+    var cards=document.querySelectorAll('.service-card,.card');
+    cards.forEach(function(c){
+      var title=c.querySelector('h3');
+      if(title){
+        c.addEventListener('click',function(){window.trackServiceClick(title.textContent.trim());});
+      }
+    });
+    /* also track nav link clicks as service interest */
+    document.querySelectorAll('.nav-links a').forEach(function(a){
+      a.addEventListener('click',function(){window.trackServiceClick('Nav:'+a.textContent.trim());});
+    });
+  });
+
+  /* ── expose loadAnal globally for dashboard ── */
+  window._loadAnal=loadAnal;
+})();
+
+/* ── DASHBOARD OPEN / CLOSE ── */
+var dashPeriod='week';
+function openDashboard(){
+  document.getElementById('dashOverlay').classList.add('open');
+  renderDashboard();
+}
+function closeDashboard(){document.getElementById('dashOverlay').classList.remove('open');}
+function setDashPeriod(p){
+  dashPeriod=p;
+  ['week','month','year'].forEach(function(x){
+    var b=document.getElementById('dbPeriod'+x.charAt(0).toUpperCase()+x.slice(1));
+    if(b)b.classList.toggle('active',x===p);
+  });
+  renderDashboard();
+}
+function clearAnalyticsData(){
+  if(!confirm('Clear ALL analytics data? This cannot be undone.'))return;
+  localStorage.removeItem('mtn_analytics_v1');
+  renderDashboard();
+}
+
+/* ── DASHBOARD RENDER ── */
+function renderDashboard(){
+  var data=window._loadAnal?window._loadAnal():{sessions:[]};
+  var sessions=data.sessions||[];
+  var now=new Date();
+  var cutoff=new Date(now);
+  if(dashPeriod==='week')cutoff.setDate(now.getDate()-7);
+  else if(dashPeriod==='month')cutoff.setMonth(now.getMonth()-1);
+  else cutoff.setFullYear(now.getFullYear()-1);
+  var cutoffStr=cutoff.toISOString().slice(0,10);
+
+  var filtered=sessions.filter(function(s){return s.date>=cutoffStr;});
+  var prev=sessions.filter(function(s){
+    var c2=new Date(cutoff);
+    var span=now-cutoff;
+    var c1=new Date(cutoff.getTime()-span);
+    return s.date>=c1.toISOString().slice(0,10)&&s.date<cutoffStr;
+  });
+
+  /* KPIs */
+  var totalV=filtered.length;
+  var prevV=prev.length;
+  var avgScroll=filtered.length?Math.round(filtered.reduce(function(a,s){return a+(s.scrollPct||0);},0)/filtered.length):0;
+  var avgDur=filtered.length?Math.round(filtered.reduce(function(a,s){return a+(s.duration||0);},0)/filtered.length):0;
+  var devices={Mobile:0,Tablet:0,Desktop:0};
+  filtered.forEach(function(s){devices[s.device]=(devices[s.device]||0)+1;});
+  var topDevice=Object.keys(devices).sort(function(a,b){return devices[b]-devices[a];})[0]||'—';
+
+  function trend(cur,old){
+    if(!old)return{sign:'',cls:'neu',txt:'No prior data'};
+    var diff=Math.round(((cur-old)/Math.max(old,1))*100);
+    return{sign:diff>=0?'▲':'▼',cls:diff>=0?'up':'down',txt:(diff>=0?'+':'')+diff+'% vs prior period'};
+  }
+  var vTrend=trend(totalV,prevV);
+  var durStr=avgDur>=60?Math.floor(avgDur/60)+'m '+(avgDur%60)+'s':avgDur+'s';
+
+  var kpiEl=document.getElementById('dashKpiRow');
+  kpiEl.innerHTML=[
+    {label:'Total Visitors',val:totalV,sub:dashPeriod==='week'?'Last 7 days':dashPeriod==='month'?'Last 30 days':'Last 12 months',trend:vTrend},
+    {label:'Avg Scroll Depth',val:avgScroll+'%',sub:'How far visitors scroll',trend:{sign:'',cls:'neu',txt:avgScroll>=75?'Great engagement':avgScroll>=40?'Moderate engagement':'Low engagement'}},
+    {label:'Avg Time on Site',val:durStr,sub:'Per session',trend:{sign:'',cls:'neu',txt:'Across '+totalV+' sessions'}},
+    {label:'Top Device',val:topDevice,sub:'Mobile '+devices.Mobile+' · Desktop '+devices.Desktop+' · Tablet '+devices.Tablet,trend:{sign:'',cls:'neu',txt:''}}
+  ].map(function(k){
+    return '<div class="dash-kpi"><div class="dash-kpi-label">'+k.label+'</div>'
+      +'<div class="dash-kpi-value">'+k.val+'</div>'
+      +'<div class="dash-kpi-sub">'+k.sub+'</div>'
+      +'<div class="dash-kpi-trend '+k.trend.cls+'">'+k.trend.sign+' '+k.trend.txt+'</div></div>';
+  }).join('');
+
+  /* Visitors over time chart */
+  buildVisitorsChart(filtered);
+
+  /* Scroll depth doughnut */
+  buildScrollChart(filtered);
+
+  /* Service interactions */
+  var svcMap={};
+  filtered.forEach(function(s){Object.keys(s.services||{}).forEach(function(k){svcMap[k]=(svcMap[k]||0)+s.services[k];});});
+  var svcArr=Object.keys(svcMap).map(function(k){return{name:k,count:svcMap[k]};}).sort(function(a,b){return b.count-a.count;}).slice(0,10);
+  var maxSvc=svcArr.length?svcArr[0].count:1;
+  var svcEl=document.getElementById('dashServiceBars');
+  if(!svcArr.length){svcEl.innerHTML='<div style="color:#bbb;font-size:12px;padding:.5rem 0;">No interactions recorded yet. Visitors interacting with service cards will appear here.</div>';}
+  else{
+    svcEl.innerHTML=svcArr.map(function(s){
+      var w=Math.round((s.count/maxSvc)*100);
+      return '<div class="dash-svc-bar-row">'
+        +'<div class="dash-svc-bar-label" title="'+s.name+'">'+s.name+'</div>'
+        +'<div class="dash-svc-bar-track"><div class="dash-svc-bar-fill" style="width:'+w+'%"></div></div>'
+        +'<div class="dash-svc-bar-count">'+s.count+'</div></div>';
+    }).join('');
+  }
+
+  /* Recent sessions table */
+  var recent=sessions.slice(-20).reverse();
+  document.getElementById('dashSessionCount').textContent='('+recent.length+' most recent)';
+  var tEl=document.getElementById('dashSessionsTable');
+  if(!recent.length){tEl.innerHTML='<div style="color:#bbb;font-size:12px;padding:.5rem 0;">No sessions recorded yet. Reload the page as a visitor to start.</div>';}
+  else{
+    tEl.innerHTML='<table class="dash-sessions-table"><thead><tr><th>Date</th><th>Device</th><th>Scroll Depth</th><th>Time on Site</th><th>Interactions</th></tr></thead><tbody>'
+      +recent.map(function(s){
+        var sc=s.scrollPct||0;
+        var badge='<span class="dash-scroll-badge '+(sc>=75?'high':sc>=35?'mid':'low')+'">'+sc+'%</span>';
+        var dur=s.duration||0;var durS=dur>=60?Math.floor(dur/60)+'m '+(dur%60)+'s':dur+'s';
+        var ints=Object.values(s.services||{}).reduce(function(a,v){return a+v;},0);
+        return '<tr><td>'+s.date+'</td><td>'+s.device+'</td><td>'+badge+'</td><td>'+durS+'</td><td>'+(ints||0)+'</td></tr>';
+      }).join('')
+      +'</tbody></table>';
+  }
+}
+
+/* ── CHART: Visitors over time ── */
+var _visitChart=null;
+function buildVisitorsChart(sessions){
+  var ctx=document.getElementById('dashVisitChart');
+  if(!ctx)return;
+  /* build date labels for period */
+  var labels=[],counts=[];
+  var days=dashPeriod==='week'?7:dashPeriod==='month'?30:12;
+  var isYear=dashPeriod==='year';
+  if(isYear){
+    for(var i=11;i>=0;i--){
+      var d=new Date();d.setMonth(d.getMonth()-i);
+      labels.push(d.toLocaleString('default',{month:'short'}));
+      var ym=d.toISOString().slice(0,7);
+      counts.push(sessions.filter(function(s){return s.date.slice(0,7)===ym;}).length);
+    }
+  } else {
+    for(var j=days-1;j>=0;j--){
+      var dd=new Date();dd.setDate(dd.getDate()-j);
+      var ds=dd.toISOString().slice(0,10);
+      labels.push(dd.toLocaleDateString('en-KE',{month:'short',day:'numeric'}));
+      counts.push(sessions.filter(function(s){return s.date===ds;}).length);
+    }
+  }
+  if(_visitChart)_visitChart.destroy();
+  _visitChart=new Chart(ctx,{
+    type:'bar',
+    data:{labels:labels,datasets:[{label:'Visitors',data:counts,backgroundColor:'rgba(245,158,11,0.55)',borderColor:'rgba(245,158,11,1)',borderWidth:1.5,borderRadius:4}]},
+    options:{responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.parsed.y+' visitor'+(c.parsed.y!==1?'s':'');}}}}
+    ,scales:{x:{ticks:{font:{size:9},maxRotation:45},grid:{display:false}},y:{ticks:{font:{size:9},stepSize:1},grid:{color:'rgba(0,0,0,.05)'}}}}
+  });
+}
+
+/* ── CHART: Scroll depth doughnut ── */
+var _scrollChart=null;
+function buildScrollChart(sessions){
+  var ctx=document.getElementById('dashScrollChart');
+  if(!ctx)return;
+  var high=sessions.filter(function(s){return(s.scrollPct||0)>=75;}).length;
+  var mid=sessions.filter(function(s){var p=s.scrollPct||0;return p>=35&&p<75;}).length;
+  var low=sessions.filter(function(s){return(s.scrollPct||0)<35;}).length;
+  if(_scrollChart)_scrollChart.destroy();
+  _scrollChart=new Chart(ctx,{
+    type:'doughnut',
+    data:{labels:['Deep (75-100%)','Mid (35-74%)','Shallow (<35%)'],datasets:[{data:[high,mid,low],backgroundColor:['#16a34a','#ca8a04','#dc2626'],borderWidth:2,borderColor:'#f9f6ef'}]},
+    options:{responsive:true,cutout:'65%',plugins:{legend:{position:'bottom',labels:{font:{size:10},padding:8}},tooltip:{callbacks:{label:function(c){return c.label+': '+c.parsed+' visit'+(c.parsed!==1?'s':'');}}}}}
+  });
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  var ov=document.getElementById('dashOverlay');
+  if(ov)ov.addEventListener('click',function(e){if(e.target===ov)closeDashboard();});
+  /* load Chart.js dynamically */
+  if(!window.Chart){
+    var s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+    document.head.appendChild(s);
+  }
+});
+
+/* ── PARTNERS ENGINE ── */
+var PARTNER_KEY='mtn_partners_v1';
+function loadPartners(){try{return JSON.parse(localStorage.getItem(PARTNER_KEY))||null;}catch(e){return null;}}
+function savePartners(d){localStorage.setItem(PARTNER_KEY,JSON.stringify(d));}
+var DEFAULT_PARTNERS=[
+  {id:'p1',name:'Olokurto Tours & Safaris',url:'https://olokurtosafaris.onrender.com',icon:'fa fa-compass'},
+  {id:'p2',name:'Gerenuk Africa Safaris',url:'https://gerenuk-safaris.onrender.com',icon:'fa fa-paw'},
+  {id:'p3',name:'Embedded Kenya Safaris',url:'https://embeddedkenyasafaris.onrender.com',icon:'fa fa-binoculars'},
+  {id:'p4',name:'Oiti Tours & Travel Ltd',url:'https://oititoursandtravelsltd.onrender.com',icon:'fa fa-plane'}
+];
+function getPartners(){
+  var d=loadPartners();
+  if(!d){savePartners(DEFAULT_PARTNERS);return DEFAULT_PARTNERS;}
+  return d;
+}
+function buildPartnersGrid(){
+  var grid=document.getElementById('partnersGrid');
+  if(!grid)return;
+  var partners=getPartners();
+  if(!partners.length){grid.innerHTML='<div style="color:rgba(255,255,255,.3);font-size:.85rem;">No partners yet.</div>';return;}
+  var html='';
+  partners.forEach(function(p){
+    html+='<a href="'+encodeURI(p.url)+'" target="_blank" class="client-pill'+(evAdminOn?' admin-mode':'')+'" id="pill-'+p.id+'">';
+    html+='<div class="client-pill-icon"><i class="'+(p.icon||'fa fa-globe')+'"></i></div>';
+    html+='<span class="client-pill-name">'+esc(p.name)+'</span>';
+    if(evAdminOn){
+      html+='<button class="client-pill-del" title="Delete" onclick="deletePartner(event,\''+p.id+'\')"><i class="fa fa-times"></i></button>';
+    }
+    html+='<i class="fa fa-arrow-up-right-from-square client-pill-arrow"></i>';
+    html+='</a>';
+  });
+  grid.innerHTML=html;
+  var bar=document.getElementById('partnerAdminBar');
+  if(bar){if(evAdminOn)bar.classList.add('visible');else bar.classList.remove('visible');}
+}
+function deletePartner(e,id){
+  e.preventDefault();e.stopPropagation();
+  if(!confirm('Remove this partner?'))return;
+  var partners=getPartners().filter(function(p){return p.id!==id;});
+  savePartners(partners);
+  buildPartnersGrid();
+}
+function openPartnerModal(){
+  document.getElementById('pmName').value='';
+  document.getElementById('pmUrl').value='';
+  document.getElementById('pmIcon').value='';
+  document.getElementById('pmError').style.display='none';
+  document.getElementById('partnerModalOverlay').classList.add('open');
+  setTimeout(function(){document.getElementById('pmName').focus();},200);
+}
+function closePartnerModal(){document.getElementById('partnerModalOverlay').classList.remove('open');}
+document.addEventListener('DOMContentLoaded',function(){
+  var ov=document.getElementById('partnerModalOverlay');
+  if(ov)ov.addEventListener('click',function(e){if(e.target===ov)closePartnerModal();});
+});
+function savePartner(){
+  var name=document.getElementById('pmName').value.trim();
+  var url=document.getElementById('pmUrl').value.trim();
+  var icon=document.getElementById('pmIcon').value.trim()||'fa fa-globe';
+  var err=document.getElementById('pmError');
+  if(!name||!url){err.style.display='block';return;}
+  err.style.display='none';
+  var partners=getPartners();
+  partners.push({id:'p'+Date.now(),name:name,url:url,icon:icon});
+  savePartners(partners);
+  closePartnerModal();
+  buildPartnersGrid();
+}
+buildPartnersGrid();
+
+/* ── PATCH logoutAdmin to rebuild partners too ── */
+var _origLogout=logoutAdmin;
+logoutAdmin=function(){_origLogout();buildPartnersGrid();};
+/* ── PATCH doAdminLogin to rebuild partners too ── */
+var _origLogin=doAdminLogin;
+doAdminLogin=function(){
+  var pw=document.getElementById('admPw').value;
+  _origLogin();
+  if(pw===ADM_PW){buildPartnersGrid();}
+};
+
+/* ── WHATSAPP CONTACT FORM ── */
+function sendToWhatsApp(){
+  var name=document.getElementById('cf-name').value.trim();
+  var email=document.getElementById('cf-email').value.trim();
+  var service=document.getElementById('cf-service').value.trim();
+  var message=document.getElementById('cf-message').value.trim();
+  if(!name&&!message){alert('Please fill in at least your name and message before sending.');return;}
+  var lines=[
+    '*Hello MTN Services!*','',
+    '*New Enquiry from Website*',
+    '─────────────────────────',
+    name?'Name: '+name:'',
+    email?'Email: '+email:'',
+    service?'Service: '+service:'',
+    message?'Message:\n'+message:'',
+    '─────────────────────────',
+    'Sent via MTN Services website'
+  ].filter(function(l){return l!==undefined;}).join('\n');
+  var url='https://wa.me/254111228442?text='+encodeURIComponent(lines);
+  var btn=document.getElementById('cf-submit');
+  btn.innerHTML='<i class="fa-brands fa-whatsapp" style="margin-right:7px;"></i>Opening WhatsApp...';
+  btn.style.background='linear-gradient(135deg,#25D366,#128C7E)';
+  setTimeout(function(){btn.innerHTML='<i class="fa-brands fa-whatsapp" style="margin-right:7px;"></i>Send via WhatsApp';btn.style.background='';},3000);
+  window.open(url,'_blank');
+}
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+/* ── MONITOR ANIMATION ── */
+var scene=document.getElementById('monitorsScene');
+var SIZES=[{w:90,h:65},{w:120,h:85},{w:70,h:50},{w:100,h:72},{w:80,h:58},{w:110,h:78}];
+function createMonitor(){
+  var s=SIZES[Math.floor(Math.random()*SIZES.length)];
+  var el=document.createElement('div');
+  el.className='monitor';
+  el.style.left=Math.random()*88+'%';
+  el.style.bottom='-120px';
+  var dur=8+Math.random()*10;
+  var delay=Math.random()*4;
+  el.style.animation='monFloat '+dur+'s '+delay+'s ease-in-out forwards';
+  el.innerHTML='<div class="mon-body" style="width:'+s.w+'px;height:'+s.h+'px;"><div class="mon-screen"><div class="mon-bar"></div><div class="mon-bar"></div><div class="mon-bar"></div><div class="mon-bar" style="height:2px;width:'+(30+Math.random()*40)+'%;background:rgba(245,158,11,0.3);margin-top:3px;"></div></div></div><div class="mon-stand"></div><div class="mon-base"></div>';
+  scene.appendChild(el);
+  setTimeout(function(){if(el.parentNode)el.remove();},(dur+delay+1)*1000);
+}
+for(var mi=0;mi<16;mi++){(function(i){setTimeout(function(){createMonitor();},i*700);})(mi);}
+setInterval(createMonitor,1600);
+
+/* ── NAV SHADOW ── */
+window.addEventListener('scroll',function(){
+  document.querySelector('nav').style.boxShadow=window.scrollY>40?'0 2px 20px rgba(0,0,0,.4)':'none';
+});
+</script>
+</body>
+</html>
